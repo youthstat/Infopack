@@ -47,7 +47,7 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col overflow-x-hidden bg-light-surface text-light-on-surface">
+    <div className="min-h-screen flex flex-col overflow-x-clip bg-light-surface text-light-on-surface">
       <Navbar activeSectionId={activeSectionId} />
       <HeroSection />
       <main className="flex-1">

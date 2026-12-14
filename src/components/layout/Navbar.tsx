@@ -10,6 +10,7 @@ import {
 import type { LucideIcon } from 'lucide-react';
 import { NAV_ITEMS } from '../../data/infopackData';
 import { BrandLogo, EuCoFundedBadge } from '../common/BrandLogo';
+import { PWAInstallButton } from '../common/PWAInstallButton';
 
 interface NavbarProps {
   activeSectionId: string;
@@ -67,10 +68,10 @@ export function Navbar({ activeSectionId }: NavbarProps) {
 
   return (
     <>
-      <div className="sticky top-0 z-40 bg-dark-surface/95 backdrop-blur-md border-b border-dark-outline-variant/60">
+      <div className="sticky top-0 z-40 bg-dark-surface/95 backdrop-blur-md border-b border-dark-outline-variant/60 pt-[env(safe-area-inset-top)]">
         <nav
           aria-label="Primary"
-          className="max-w-6xl mx-auto px-4 py-2.5 md:py-2 flex items-center justify-between gap-3"
+          className="max-w-6xl mx-auto px-4 py-2.5 md:py-2 flex items-center justify-between gap-2 md:gap-3"
         >
           <a
             href="#top"
@@ -82,6 +83,8 @@ export function Navbar({ activeSectionId }: NavbarProps) {
           >
             <BrandLogo size="xs" tone="dark" />
           </a>
+
+          <PWAInstallButton />
 
           <div className="hidden md:flex items-center justify-center gap-4 lg:gap-6 text-dark-on-surface min-w-0">
             {NAV_ITEMS.map((item) => {
@@ -115,7 +118,7 @@ export function Navbar({ activeSectionId }: NavbarProps) {
       {/* Mobile-only Floating Sticker Navigation Dock with Full Section Names */}
       <nav
         aria-label="Mobile section switcher"
-        className="md:hidden fixed bottom-2.5 inset-x-2 z-40 rounded-2xl bg-dark-surface/94 backdrop-blur-lg border border-dark-outline-variant/80 shadow-[0_12px_32px_rgba(0,0,0,0.65)] px-1 py-2"
+        className="md:hidden fixed bottom-[max(0.625rem,env(safe-area-inset-bottom))] inset-x-2 z-40 rounded-2xl bg-dark-surface/94 backdrop-blur-lg border border-dark-outline-variant/80 shadow-[0_12px_32px_rgba(0,0,0,0.65)] px-1 py-2"
       >
         <div className="grid grid-cols-7 gap-0.5 items-stretch w-full">
           {NAV_ITEMS.map((item) => {
