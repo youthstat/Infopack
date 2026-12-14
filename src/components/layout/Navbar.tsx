@@ -8,7 +8,6 @@ import {
   Users,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
-import { useEffect, useRef } from 'react';
 import { NAV_ITEMS } from '../../data/infopackData';
 import { BrandLogo, EuCoFundedBadge } from '../common/BrandLogo';
 
@@ -58,9 +57,6 @@ const MOBILE_NAV_STICKERS: Record<
 };
 
 export function Navbar({ activeSectionId }: NavbarProps) {
-  const mobileDockRef = useRef<HTMLDivElement | null>(null);
-  const mobileBtnRefs = useRef<Record<string, HTMLButtonElement | null>>({});
-
   const handleLinkClick = (href: string) => {
     const targetId = href.replace('#', '');
     const el = document.getElementById(targetId);
@@ -68,17 +64,6 @@ export function Navbar({ activeSectionId }: NavbarProps) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   };
-
-  useEffect(() => {
-    const activeBtn = mobileBtnRefs.current[activeSectionId];
-    if (activeBtn && mobileDockRef.current) {
-      activeBtn.scrollIntoView({
-        behavior: 'smooth',
-        inline: 'center',
-        block: 'nearest',
-      });
-    }
-  }, [activeSectionId]);
 
   return (
     <>
@@ -130,12 +115,9 @@ export function Navbar({ activeSectionId }: NavbarProps) {
       {/* Mobile-only Floating Sticker Navigation Dock with Full Section Names */}
       <nav
         aria-label="Mobile section switcher"
-        className="md:hidden fixed bottom-2.5 inset-x-2.5 z-40 rounded-2xl bg-dark-surface/94 backdrop-blur-lg border border-dark-outline-variant/80 shadow-[0_12px_32px_rgba(0,0,0,0.65)] px-2 py-2"
+        className="md:hidden fixed bottom-2.5 inset-x-2 z-40 rounded-2xl bg-dark-surface/94 backdrop-blur-lg border border-dark-outline-variant/80 shadow-[0_12px_32px_rgba(0,0,0,0.65)] px-1 py-2"
       >
-        <div
-          ref={mobileDockRef}
-          className="flex items-center gap-1.5 overflow-x-auto no-scrollbar"
-        >
+        <div className="grid grid-cols-7 gap-0.5 items-stretch w-full">
           {NAV_ITEMS.map((item) => {
             const isActive = activeSectionId === item.id;
             const sticker = MOBILE_NAV_STICKERS[item.id] ?? {
@@ -147,27 +129,24 @@ export function Navbar({ activeSectionId }: NavbarProps) {
             return (
               <button
                 key={item.id}
-                ref={(el) => {
-                  mobileBtnRefs.current[item.id] = el;
-                }}
                 type="button"
                 onClick={() => handleLinkClick(item.href)}
                 aria-current={isActive ? 'location' : undefined}
-                className={`shrink-0 flex flex-col items-center gap-1.5 rounded-xl px-3 py-1.5 transition-all duration-200 cursor-pointer ${
+                className={`min-w-0 flex flex-col items-center justify-start gap-1 rounded-xl px-0.5 py-1.5 transition-all duration-200 cursor-pointer ${
                   isActive
-                    ? 'bg-ochre/18 ring-1 ring-ochre/80 scale-[1.03]'
+                    ? 'bg-ochre/18 ring-1 ring-ochre/80 scale-[1.02]'
                     : 'opacity-80 hover:opacity-100'
                 }`}
               >
                 <span
-                  className={`inline-flex h-8 w-8 items-center justify-center rounded-xl border-2 border-white shadow-[0_3px_10px_rgba(0,0,0,0.45)] transition-transform ${
+                  className={`inline-flex h-8 w-8 items-center justify-center rounded-xl border-2 border-white shadow-[0_3px_10px_rgba(0,0,0,0.45)] transition-transform shrink-0 ${
                     sticker.bgClass
                   } ${isActive ? '-rotate-3 scale-105' : 'rotate-2'}`}
                 >
                   <StickerIcon className={`h-4 w-4 ${sticker.iconClass}`} aria-hidden="true" />
                 </span>
                 <span
-                  className={`font-label text-[0.75rem] font-bold leading-none whitespace-nowrap ${
+                  className={`font-label text-[0.9rem] font-bold leading-[1.15] tracking-tight text-center w-full whitespace-normal ${
                     isActive ? 'text-ochre' : 'text-dark-on-surface'
                   }`}
                 >

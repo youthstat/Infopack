@@ -15,27 +15,25 @@ export function HeroSection() {
       <div className="max-w-6xl mx-auto px-4 pt-5 pb-2 flex flex-col gap-4">
         {/* Mobile Hero Header */}
         <div className="md:hidden flex flex-col gap-2">
-          <div className="flex items-start justify-between gap-3">
-            <div className="min-w-0 flex-1">
-              <p className="font-label text-[0.6875rem] font-medium text-ochre tracking-widest uppercase leading-snug">
-                <span className="block">Stress Management for Youth Workers</span>
-                <span className="block text-dark-on-surface-variant">
-                  Tenerife · Puerto de la Cruz
-                </span>
-              </p>
-            </div>
+          <div className="flex items-start justify-between gap-2">
+            <p className="font-label text-[0.8125rem] font-semibold text-ochre tracking-wider uppercase leading-snug min-w-0">
+              <span className="block">Stress Management for Youth Workers</span>
+              <span className="block text-[0.75rem] font-medium text-dark-on-surface-variant">
+                Tenerife · Puerto de la Cruz
+              </span>
+            </p>
 
-            <div className="-mt-1 inline-flex items-stretch rounded-lg border border-ochre/60 bg-dark-surface-container overflow-hidden shadow-md shrink-0">
-              <div className="bg-ochre px-2.5 py-1 flex items-center justify-center text-obsidian leading-none shrink-0">
-                <span className="font-display text-base font-extrabold tracking-tight">
+            <div className="inline-flex items-stretch rounded-md border border-ochre/60 bg-dark-surface-container overflow-hidden shadow-md shrink-0">
+              <div className="bg-ochre px-2 py-1 flex items-center justify-center text-obsidian leading-none shrink-0">
+                <span className="font-display text-[0.95rem] font-extrabold tracking-tight">
                   13–20
                 </span>
               </div>
-              <div className="px-2.5 py-1 flex flex-col justify-center text-left">
-                <span className="font-mono text-[0.625rem] font-bold uppercase tracking-widest text-ochre leading-none">
+              <div className="px-2 py-1 flex flex-col justify-center text-left">
+                <span className="font-mono text-[0.55rem] font-bold uppercase tracking-widest text-ochre leading-none">
                   FEBRUARY
                 </span>
-                <span className="font-mono text-[0.6875rem] font-bold text-white leading-none mt-0.5">
+                <span className="font-mono text-[0.65rem] font-bold text-white leading-none mt-0.5">
                   2027
                 </span>
               </div>
@@ -50,7 +48,7 @@ export function HeroSection() {
             <span className="block kinetic-word">Recharge</span>
           </h1>
 
-          <p className="font-body text-[0.78125rem] leading-snug text-dark-on-surface-variant max-w-[92%]">
+          <p className="font-body text-[0.875rem] leading-snug text-dark-on-surface-variant">
             From burnout to balance: pause, breathe, and keep showing up without burning out.
           </p>
         </div>

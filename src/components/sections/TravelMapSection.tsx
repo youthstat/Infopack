@@ -370,8 +370,8 @@ export function TravelMapSection() {
               </div>
             </div>
 
-            {/* Public TITSA Bus Visual Reference */}
-            <div className="flex-1 flex items-center pt-1">
+            {/* Public TITSA Bus Visual Reference (Mobile Only) */}
+            <div className="md:hidden flex-1 flex items-center pt-1">
               <figure className="w-full rounded-xl overflow-hidden border border-dark-outline-variant bg-dark-surface-container">
                 <div className="relative h-[10.5rem] overflow-hidden">
                   <img
