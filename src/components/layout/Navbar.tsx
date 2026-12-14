@@ -10,7 +10,6 @@ import {
 import type { LucideIcon } from 'lucide-react';
 import { NAV_ITEMS } from '../../data/infopackData';
 import { BrandLogo, EuCoFundedBadge } from '../common/BrandLogo';
-import { PWAInstallButton } from '../common/PWAInstallButton';
 
 interface NavbarProps {
   activeSectionId: string;
@@ -71,7 +70,7 @@ export function Navbar({ activeSectionId }: NavbarProps) {
       <div className="sticky top-0 z-40 bg-dark-surface/95 backdrop-blur-md border-b border-dark-outline-variant/60 pt-[env(safe-area-inset-top)]">
         <nav
           aria-label="Primary"
-          className="max-w-6xl mx-auto px-4 py-2.5 md:py-2 flex items-center justify-between gap-2 md:gap-3"
+          className="max-w-6xl mx-auto px-4 py-2.5 md:py-2 flex items-center justify-between gap-3"
         >
           <a
             href="#top"
@@ -83,8 +82,6 @@ export function Navbar({ activeSectionId }: NavbarProps) {
           >
             <BrandLogo size="xs" tone="dark" />
           </a>
-
-          <PWAInstallButton />
 
           <div className="hidden md:flex items-center justify-center gap-4 lg:gap-6 text-dark-on-surface min-w-0">
             {NAV_ITEMS.map((item) => {
