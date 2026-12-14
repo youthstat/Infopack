@@ -42,10 +42,10 @@ export function AboutSection() {
               From Burnout to Balance
             </h3>
             <p className="font-body text-[0.9375rem] leading-snug text-white/95 text-pretty">
-              Youth work is demanding, and you give your energy to others every day. Across our
-              six-country needs survey, 78% to 92% of surveyed youth workers reported frequent
-              stress. This week is for you to pause, recharge, and protect your well-being without
-              burning out.
+              Youth work is deeply rewarding, yet supporting others every day takes real emotional
+              and mental energy. Over time, constant pressure can quietly drain your motivation and
+              balance. This week gives you space to pause, recharge, and build sustainable habits so
+              you can keep showing up without burning out.
             </p>
             <p className="font-body text-[0.8125rem] leading-snug text-light-on-primary-container border-l-2 border-ochre pl-3 text-pretty">
               This is a preventive, non-formal education project, not clinical therapy. Every

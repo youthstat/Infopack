@@ -76,10 +76,16 @@ export interface FaqItem {
   answer: string;
 }
 
+export interface CulturalPhoto {
+  id: string;
+  src: string;
+  alt: string;
+  caption: string;
+}
+
 export interface TeamContact {
-  role: string;
   name: string;
-  detail: string;
   email: string;
+  phone: string;
   accentTone: 'primary' | 'tertiary';
 }

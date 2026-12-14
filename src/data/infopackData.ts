@@ -1,6 +1,7 @@
 import type {
   AirportRoute,
   CountryCohort,
+  CulturalPhoto,
   FaqItem,
   GoalItem,
   NavItem,
@@ -30,7 +31,38 @@ export const ASSETS = {
   stickerGe: `${BASE}assets/aistudio/sticker_ge.webp`,
   stickerPl: `${BASE}assets/aistudio/sticker_pl.webp`,
   stickerJo: `${BASE}assets/aistudio/sticker_jo.webp`,
+  culturalUkraine: `${BASE}assets/aistudio/5262805801150128507_3de32073.jpg`,
+  culturalGeorgia: `${BASE}assets/aistudio/5262805801150128508_93b8c513.jpg`,
+  culturalBuffet: `${BASE}assets/aistudio/5262805801150128510_55b82feb.jpg`,
+  culturalHeritage: `${BASE}assets/aistudio/5262805801150128506_d810ebc2.jpg`,
 } as const;
+
+export const CULTURAL_PHOTOS: CulturalPhoto[] = [
+  {
+    id: 'cultural-ua',
+    src: ASSETS.culturalUkraine,
+    alt: 'Participants in traditional Ukrainian embroidered shirts holding the Ukrainian flag during a cultural evening',
+    caption: 'Traditional Attire & National Pride',
+  },
+  {
+    id: 'cultural-ge',
+    src: ASSETS.culturalGeorgia,
+    alt: 'National team standing behind a traditional Georgian food table draped with the Georgian flag',
+    caption: 'Culinary Tasting & National Symbols',
+  },
+  {
+    id: 'cultural-buffet',
+    src: ASSETS.culturalBuffet,
+    alt: 'Participants gathered around a shared cultural evening food spread in front of a world map',
+    caption: 'Shared Flavors & Community Table',
+  },
+  {
+    id: 'cultural-heritage',
+    src: ASSETS.culturalHeritage,
+    alt: 'Participants in traditional shirts presenting homemade sweets and heritage drinks at cultural night',
+    caption: 'Local Treats, Stories & Traditions',
+  },
+];
 
 export const SOUVENIR_EXAMPLES = [
   {
@@ -336,7 +368,7 @@ export const PACKING_ITEMS: PackingItem[] = [
   },
   {
     id: 'id-docs',
-    label: 'Valid Passport / National ID card & flight confirmations',
+    label: 'Valid Passport or National ID card',
     category: 'Documents & Health',
     note: 'Check passport validity (6+ months recommended for non-EU travel).',
   },
@@ -364,18 +396,6 @@ export const PACKING_ITEMS: PackingItem[] = [
     category: 'Sessions & Island',
     note: 'Bring small keepsakes or non-perishable snacks to share with the 6-country group.',
   },
-  {
-    id: 'receipts',
-    label: 'Original travel receipts, invoices, e-tickets & boarding passes',
-    category: 'Reimbursement',
-    note: 'Required by Erasmus+ rules for every leg of your journey.',
-  },
-  {
-    id: 'guagua-tickets',
-    label: 'Airport guagua (Bus 30 / 343) tickets & bank IBAN details',
-    category: 'Reimbursement',
-    note: 'Keep physical or digital Ten+ bus receipts for local transfer verification.',
-  },
 ];
 
 export const FAQ_ITEMS: FaqItem[] = [
@@ -389,7 +409,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'faq-accommodation',
     question: 'How are rooms and meals arranged at BLUESEA Puerto Resort?',
     answer:
-      'Accommodation in shared rooms and full-board meals (breakfast, lunch, dinner, plus workshop coffee breaks) are covered 100% by the Erasmus+ grant with zero participation fee. Note any dietary or accessibility requests in the contact form.',
+      'Accommodation in shared rooms and full-board meals (breakfast, lunch, dinner, plus workshop coffee breaks) are covered 100% by the Erasmus+ grant with zero participation fee. Let our coordination team know by email or phone about any dietary or accessibility requests.',
   },
   {
     id: 'faq-reimbursement',
@@ -401,23 +421,21 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'faq-safeguarding',
     question: 'Is this training course psychological therapy?',
     answer:
-      'No. Empower & Recharge is a preventive, non-formal education mobility, not therapy. Every activity honors the "right to pass" rule, and both a Welfare Officer and an independent Safeguarding Officer are available on site.',
+      'No. Empower & Recharge is a preventive, non-formal education mobility, not therapy. Every activity honors the "right to pass" rule, and on-site welfare support is available throughout the project.',
   },
 ];
 
 export const TEAM_CONTACTS: TeamContact[] = [
   {
-    role: 'LEAD COORDINATOR & WELFARE OFFICER',
-    name: 'Agustín Dorta Rodríguez',
-    detail: 'AVIVACAN (Spain) · Logistics, Travel & Welfare Support',
-    email: 'empower.recharge@avivacan.org',
+    name: 'Adrian Cocardan',
+    email: 'meisxmaster@yahoo.com',
+    phone: '+40748213791',
     accentTone: 'primary',
   },
   {
-    role: 'SAFEGUARDING OFFICER',
-    name: 'María Jesús Sánchez Acosta',
-    detail: 'Independent On-Site Confidential Contact (24/7)',
-    email: 'empower.recharge@avivacan.org',
+    name: 'Andrian Posteuca',
+    email: 'Andrian.posteuca@gmail.com',
+    phone: '+31627521569',
     accentTone: 'tertiary',
   },
 ];

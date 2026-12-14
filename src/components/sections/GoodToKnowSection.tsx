@@ -30,7 +30,6 @@ interface WeatherState {
   isDay: boolean;
   minTemp: number | null;
   maxTemp: number | null;
-  updatedLabel: string;
 }
 
 function describeWeather(code: number): string {
@@ -45,7 +44,7 @@ function describeWeather(code: number): string {
 }
 
 function WeatherConditionIcon({ code, isDay }: { code: number; isDay: boolean }) {
-  const cls = 'h-7 w-7 text-ochre shrink-0';
+  const cls = 'h-6 w-6 text-ochre shrink-0';
   if (code >= 95) return <CloudLightning className={cls} aria-hidden="true" />;
   if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) {
     return <CloudRain className={cls} aria-hidden="true" />;
@@ -124,7 +123,6 @@ export function GoodToKnowSection() {
           Array.isArray(daily?.temperature_2m_max) && typeof daily.temperature_2m_max[0] === 'number'
             ? Math.round(daily.temperature_2m_max[0])
             : null,
-        updatedLabel: formatCanaryClock(),
       });
       setWeatherError(false);
     } catch {
@@ -189,8 +187,8 @@ export function GoodToKnowSection() {
             </div>
 
             {/* Live Weather Card */}
-            <div className="rounded-xl bg-dark-surface/40 border border-white/15 p-4 flex flex-col gap-3">
-              <div className="flex items-start justify-between gap-2 border-b border-white/15 pb-2.5">
+            <div className="rounded-xl bg-dark-surface/40 border border-white/15 p-3 flex flex-col gap-2">
+              <div className="flex items-start justify-between gap-2 border-b border-white/15 pb-2">
                 <div className="min-w-0">
                   <span className="font-label text-[0.625rem] font-semibold uppercase tracking-widest text-ochre block">
                     Right Now in Tenerife
@@ -221,10 +219,10 @@ export function GoodToKnowSection() {
               {weather ? (
                 <>
                   <div className="flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-2.5">
+                    <div className="flex items-center gap-2">
                       <WeatherConditionIcon code={weather.weatherCode} isDay={weather.isDay} />
                       <div>
-                        <p className="font-display text-2xl font-extrabold text-white leading-none">
+                        <p className="font-display text-xl font-extrabold text-white leading-none">
                           {weather.temperature}°C
                         </p>
                         <p className="font-body text-xs font-medium text-ochre mt-0.5 leading-tight">
@@ -241,7 +239,7 @@ export function GoodToKnowSection() {
                     )}
                   </div>
 
-                  <div className="grid grid-cols-3 gap-2 border-t border-white/15 pt-2.5 text-[0.6875rem]">
+                  <div className="grid grid-cols-3 gap-2 border-t border-white/15 pt-2 text-[0.6875rem]">
                     <div className="flex items-center gap-1.5 text-light-on-primary-container">
                       <Thermometer className="h-3.5 w-3.5 text-ochre shrink-0" aria-hidden="true" />
                       <div>
@@ -268,11 +266,6 @@ export function GoodToKnowSection() {
                       </div>
                     </div>
                   </div>
-
-                  <p className="font-body text-[0.6875rem] text-light-on-primary-container/90 border-t border-white/15 pt-2 leading-snug">
-                    Updated at {weather.updatedLabel} · Pack a light jacket for ocean breezes and
-                    evening walks.
-                  </p>
                 </>
               ) : weatherError ? (
                 <p className="font-body text-xs text-light-on-primary-container leading-snug">

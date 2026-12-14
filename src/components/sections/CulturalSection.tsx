@@ -1,18 +1,42 @@
-import { Camera, Flame, Gift, Info, X } from 'lucide-react';
+import {
+  ChevronLeft,
+  ChevronRight,
+  Flame,
+  Gift,
+  Info,
+  Maximize2,
+  X,
+} from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { SOUVENIR_EXAMPLES } from '../../data/infopackData';
+import { CULTURAL_PHOTOS, SOUVENIR_EXAMPLES } from '../../data/infopackData';
 
 export function CulturalSection() {
   const [infoOpen, setInfoOpen] = useState(false);
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+
+  const totalSlides = CULTURAL_PHOTOS.length;
+  const activePhoto = CULTURAL_PHOTOS[currentSlide];
+
+  const goToSlide = (index: number) => {
+    setCurrentSlide((index + totalSlides) % totalSlides);
+  };
 
   useEffect(() => {
-    if (!infoOpen) return;
+    if (!infoOpen && !lightboxOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setInfoOpen(false);
+      if (e.key === 'Escape') {
+        setInfoOpen(false);
+        setLightboxOpen(false);
+      } else if (lightboxOpen && e.key === 'ArrowLeft') {
+        setCurrentSlide((prev) => (prev - 1 + totalSlides) % totalSlides);
+      } else if (lightboxOpen && e.key === 'ArrowRight') {
+        setCurrentSlide((prev) => (prev + 1) % totalSlides);
+      }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [infoOpen]);
+  }, [infoOpen, lightboxOpen, totalSlides]);
 
   return (
     <section id="cultural" className="bg-light-surface">
@@ -27,7 +51,7 @@ export function CulturalSection() {
           </span>
         </div>
 
-        {/* Top Row: Cultural Evenings + Placeholder Card */}
+        {/* Top Row: Cultural Evenings + Interactive Photo Slideshow */}
         <div className="grid grid-cols-12 gap-6 items-center">
           <div className="col-span-5 flex flex-col gap-3.5">
             <h2 className="poster-section-title text-light-on-surface uppercase text-balance">
@@ -69,22 +93,109 @@ export function CulturalSection() {
             </article>
           </div>
 
-          <div className="col-span-7">
-            <div className="rounded-xl border-2 border-dashed border-light-outline-variant bg-light-surface-container-low/75 h-[17rem] px-5 py-6 flex flex-col items-center justify-center text-center gap-3">
-              <div className="h-11 w-11 rounded-full bg-white border border-light-outline-variant flex items-center justify-center text-light-secondary shadow-sm">
-                <Camera className="h-5 w-5" aria-hidden="true" />
+          <div className="col-span-7 flex flex-col gap-2">
+            <div
+              className="relative overflow-hidden rounded-xl bg-white border border-light-outline-variant shadow-md"
+              role="region"
+              aria-roledescription="carousel"
+              aria-label="Cultural Evening photos"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === 'ArrowLeft') goToSlide(currentSlide - 1);
+                if (e.key === 'ArrowRight') goToSlide(currentSlide + 1);
+              }}
+            >
+              <div
+                className="flex transition-transform duration-300 ease-out"
+                style={{ transform: `translateX(-${currentSlide * 100}%)` }}
+              >
+                {CULTURAL_PHOTOS.map((photo, index) => (
+                  <figure key={photo.id} className="w-full shrink-0 relative">
+                    <img
+                      src={photo.src}
+                      alt={photo.alt}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-[21rem] object-contain bg-dark-surface"
+                    />
+                    <figcaption className="bg-white px-4 py-2 flex items-center justify-between gap-2 border-t border-light-outline-variant">
+                      <span className="font-label text-xs font-semibold text-light-on-surface truncate">
+                        {photo.caption}
+                      </span>
+                      <span className="font-mono text-[0.6875rem] text-light-on-surface-variant shrink-0">
+                        {index + 1} / {totalSlides}
+                      </span>
+                    </figcaption>
+                  </figure>
+                ))}
               </div>
-              <p className="font-title text-lg font-bold text-light-on-surface max-w-md leading-snug">
-                Дівчата, якщо у вас є фото, надішліть, будь ласка, у мене 0. Дякую
-              </p>
-              <span className="font-label text-[0.6875rem] font-semibold uppercase tracking-widest text-light-on-surface-variant">
-                Cultural Evening Photo Placeholder
-              </span>
+
+              <button
+                type="button"
+                onClick={() => goToSlide(currentSlide - 1)}
+                aria-label="Previous cultural photo"
+                className="absolute left-2.5 top-[10.5rem] -translate-y-1/2 inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/95 text-light-on-surface shadow-md hover:scale-105 transition-transform cursor-pointer"
+              >
+                <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => goToSlide(currentSlide + 1)}
+                aria-label="Next cultural photo"
+                className="absolute right-2.5 top-[10.5rem] -translate-y-1/2 inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/95 text-light-on-surface shadow-md hover:scale-105 transition-transform cursor-pointer"
+              >
+                <ChevronRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setLightboxOpen(true)}
+                aria-label="View larger cultural evening photo"
+                className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 rounded bg-dark-surface/80 backdrop-blur-sm px-2 py-1 text-white font-label text-[0.6875rem] font-semibold hover:bg-dark-surface transition-colors cursor-pointer"
+              >
+                <Maximize2 className="h-3 w-3" aria-hidden="true" />
+                <span>Zoom</span>
+              </button>
+            </div>
+
+            {/* Thumbnail Strip */}
+            <div
+              className="grid grid-cols-4 gap-1.5"
+              role="tablist"
+              aria-label="Choose cultural evening photo"
+            >
+              {CULTURAL_PHOTOS.map((photo, index) => {
+                const isSelected = index === currentSlide;
+                return (
+                  <button
+                    key={photo.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    aria-label={`Show ${photo.caption}`}
+                    onClick={() => goToSlide(index)}
+                    className={`overflow-hidden rounded-md border-2 transition-all duration-200 cursor-pointer ${
+                      isSelected
+                        ? 'border-light-secondary opacity-100 scale-[1.02]'
+                        : 'border-light-outline-variant opacity-65 hover:opacity-100'
+                    }`}
+                  >
+                    <img
+                      src={photo.src}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-12 object-contain bg-dark-surface"
+                    />
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>
 
-        {/* Bottom Full-Width Horizontal Line: Bring Something to Swap + 6 Souvenir Stickers in One Row */}
+        {/* Bottom Full-Width Horizontal Line: Bring Something to Swap + 6 Souvenir Stickers Only */}
         <article className="border-t-2 border-light-secondary pt-5 flex flex-col gap-4">
           <div className="flex flex-row items-end justify-between gap-4">
             <div className="flex flex-col gap-1 shrink-0">
@@ -104,26 +215,16 @@ export function CulturalSection() {
             </p>
           </div>
 
-          <div className="grid grid-cols-6 gap-3 items-end pt-0.5">
+          <div className="grid grid-cols-6 gap-3 items-center pt-0.5">
             {SOUVENIR_EXAMPLES.map((item) => (
-              <div key={item.code} className="flex flex-col items-center text-center gap-1.5">
-                <div className="h-20 w-full flex items-center justify-center p-0.5">
-                  <img
-                    src={item.image}
-                    alt={`${item.country} souvenir examples: ${item.label}`}
-                    loading="lazy"
-                    decoding="async"
-                    className="max-h-full max-w-full object-contain drop-shadow-sm hover:scale-105 transition-transform duration-200"
-                  />
-                </div>
-                <div className="flex flex-col gap-0.5">
-                  <span className="font-label text-[0.6875rem] font-bold uppercase tracking-wider text-light-primary">
-                    {item.country}
-                  </span>
-                  <span className="font-body text-[0.6875rem] text-light-on-surface-variant leading-tight">
-                    {item.label}
-                  </span>
-                </div>
+              <div key={item.code} className="h-24 w-full flex items-center justify-center p-1">
+                <img
+                  src={item.image}
+                  alt={`${item.country} souvenir examples: ${item.label}`}
+                  loading="lazy"
+                  decoding="async"
+                  className="max-h-full max-w-full object-contain drop-shadow-sm hover:scale-105 transition-transform duration-200"
+                />
               </div>
             ))}
           </div>
@@ -200,6 +301,64 @@ export function CulturalSection() {
               >
                 Got it
               </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Cultural Evening Lightbox Modal */}
+      {lightboxOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={activePhoto.caption}
+          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4"
+          onClick={() => setLightboxOpen(false)}
+        >
+          <div
+            className="relative max-w-4xl w-full bg-dark-surface rounded-2xl overflow-hidden border border-dark-outline-variant"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <img
+              src={activePhoto.src}
+              alt={activePhoto.alt}
+              className="w-full max-h-[75vh] object-contain bg-black"
+            />
+            <div className="px-6 py-4 flex items-center justify-between gap-4 border-t border-dark-outline-variant">
+              <div>
+                <p className="font-label text-xs uppercase tracking-wider text-ochre">
+                  Cultural Evenings
+                </p>
+                <p className="font-title text-base font-bold text-white">
+                  {activePhoto.caption}
+                </p>
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => goToSlide(currentSlide - 1)}
+                  aria-label="Previous photo"
+                  className="h-9 w-9 inline-flex items-center justify-center rounded-md bg-dark-surface-container text-white hover:bg-dark-surface-container-high cursor-pointer"
+                >
+                  <ChevronLeft className="h-5 w-5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => goToSlide(currentSlide + 1)}
+                  aria-label="Next photo"
+                  className="h-9 w-9 inline-flex items-center justify-center rounded-md bg-dark-surface-container text-white hover:bg-dark-surface-container-high cursor-pointer"
+                >
+                  <ChevronRight className="h-5 w-5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setLightboxOpen(false)}
+                  aria-label="Close gallery"
+                  className="h-9 w-9 inline-flex items-center justify-center rounded-md bg-terracotta text-white hover:bg-light-secondary cursor-pointer"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
             </div>
           </div>
         </div>
