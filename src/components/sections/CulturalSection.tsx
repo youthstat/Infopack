@@ -152,7 +152,7 @@ export function CulturalSection() {
                 type="button"
                 onClick={() => setLightboxOpen(true)}
                 aria-label="View larger cultural evening photo"
-                className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 rounded bg-dark-surface/80 backdrop-blur-sm px-2 py-1 text-white font-label text-[0.6875rem] font-semibold hover:bg-dark-surface transition-colors cursor-pointer"
+                className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 rounded bg-dark-surface/80 backdrop-blur-sm px-2.5 py-1 text-white font-label text-[0.6875rem] font-semibold hover:bg-dark-surface transition-colors cursor-pointer"
               >
                 <Maximize2 className="h-3 w-3" aria-hidden="true" />
                 <span>Zoom</span>
@@ -209,7 +209,7 @@ export function CulturalSection() {
                 Bring Something to Swap
               </h3>
             </div>
-            <p className="font-body text-[0.8125rem] leading-snug text-light-on-surface-variant max-w-[54%] md:max-w-xl text-right">
+            <p className="font-body text-[0.8125rem] leading-snug text-light-on-surface-variant max-w-xl text-right">
               We will host a friendly souvenir exchange during the week. Pack small, meaningful
               keepsakes from your home country to trade with fellow youth workers.
             </p>

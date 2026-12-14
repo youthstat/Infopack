@@ -56,7 +56,7 @@ export function VenueSection() {
                       decoding="async"
                       className="w-full h-[19rem] object-cover bg-light-surface-container"
                     />
-                    <figcaption className="bg-white px-4 py-2.5 flex items-center justify-between gap-2 border-t border-light-outline-variant">
+                    <figcaption className="bg-white px-4 py-2 flex items-center justify-between gap-2 border-t border-light-outline-variant">
                       <div className="flex items-center gap-2 min-w-0">
                         <span className="font-label text-[0.6875rem] uppercase tracking-wider text-light-secondary font-semibold shrink-0">
                           {photo.category}
@@ -97,7 +97,7 @@ export function VenueSection() {
                 type="button"
                 onClick={() => setLightboxOpen(true)}
                 aria-label="View larger venue photo"
-                className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 rounded bg-dark-surface/80 backdrop-blur-sm px-2 py-1 text-white font-label text-[0.6875rem] font-semibold hover:bg-dark-surface transition-colors cursor-pointer"
+                className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 rounded bg-dark-surface/80 backdrop-blur-sm px-2.5 py-1 text-white font-label text-[0.6875rem] font-semibold hover:bg-dark-surface transition-colors cursor-pointer"
               >
                 <Maximize2 className="h-3 w-3" aria-hidden="true" />
                 <span>Zoom</span>
@@ -140,9 +140,9 @@ export function VenueSection() {
             </div>
           </div>
 
-          <div className="col-span-5 flex flex-col gap-3.5">
+          <div className="col-span-5 flex flex-col gap-3">
             <h2 className="font-display font-extrabold text-[1.875rem] leading-[2.1rem] text-light-on-surface uppercase text-balance">
-              Your Base: <span className="text-light-primary">BLUESEA</span> Puerto Resort.
+              Venue: <span className="text-light-primary">BLUESEA</span> Puerto Resort.
             </h2>
             <p className="font-body text-[0.9375rem] leading-snug text-light-on-surface-variant text-pretty">
               A 4-star resort in Puerto de la Cruz, designed for rest and focus. We&apos;ll have
@@ -176,6 +176,12 @@ export function VenueSection() {
             </div>
           </div>
         </div>
+
+        <p className="w-full border-t border-light-outline-variant pt-2.5 font-body text-[0.75rem] md:text-[0.6875rem] leading-snug text-light-on-surface-variant md:whitespace-nowrap">
+          <strong className="font-semibold text-light-on-surface">Guest Note:</strong>{' '}
+          Promotional photos highlight the resort at its best; we recommend checking recent
+          independent guest reviews in advance for a realistic perspective.
+        </p>
       </div>
 
       {/* Lightbox Modal for Venue Photos */}

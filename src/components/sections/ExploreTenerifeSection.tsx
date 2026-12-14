@@ -115,11 +115,11 @@ export function ExploreTenerifeSection() {
           </div>
         </div>
 
-        <div className="grid grid-cols-12 gap-6 items-start">
-          {/* Left Column: Active Location Showcase + 8-Spot Named Selector Grid */}
-          <div className="col-span-6 flex flex-col gap-3">
-            <article className="rounded-xl overflow-hidden bg-white border border-light-outline-variant shadow-md">
-              <div className="relative h-[16.5rem] bg-dark-surface overflow-hidden">
+        <div className="grid grid-cols-12 gap-6 items-stretch">
+          {/* Left Column: Active Location Showcase */}
+          <div className="col-span-6 flex flex-col">
+            <article className="h-full rounded-xl overflow-hidden bg-white border border-light-outline-variant shadow-md flex flex-col">
+              <div className="relative h-[19.5rem] bg-dark-surface overflow-hidden shrink-0">
                 <img
                   src={activeSpot.image}
                   alt={activeSpot.alt}
@@ -127,7 +127,7 @@ export function ExploreTenerifeSection() {
                   decoding="async"
                   className="w-full h-full object-cover object-center transition-all duration-300"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none" />
 
                 <div className="absolute top-3 left-3 flex items-center gap-2">
                   <span
@@ -171,65 +171,25 @@ export function ExploreTenerifeSection() {
                       {activeSpot.name}
                     </h3>
                   </div>
-                  <span className="font-mono text-[0.6875rem] font-bold text-white/90 bg-black/50 px-2 py-0.5 rounded shrink-0">
+                  <span className="font-mono text-[0.6875rem] font-bold text-white/90 bg-black/55 px-2 py-0.5 rounded shrink-0">
                     {activeIndex + 1} / {EXPLORE_SPOTS.length}
                   </span>
                 </div>
               </div>
 
-              <div className="px-4 py-3 flex flex-col gap-1 border-t border-light-outline-variant">
+              <div className="px-4 py-3.5 flex-1 flex flex-col justify-center gap-1 border-t border-light-outline-variant">
                 <p className="font-label text-[0.6875rem] font-semibold uppercase tracking-wider text-light-secondary">
                   {activeSpot.shortNote}
                 </p>
-                <p className="font-body text-xs leading-relaxed text-light-on-surface-variant">
+                <p className="font-body text-xs leading-snug text-light-on-surface-variant">
                   {activeSpot.description}
                 </p>
               </div>
             </article>
-
-            {/* 8-Spot Thumbnail Grid with Place Names */}
-            <div
-              className="grid grid-cols-4 gap-2"
-              role="tablist"
-              aria-label="Tenerife extra-day destinations"
-            >
-              {EXPLORE_SPOTS.map((spot, index) => {
-                const isSelected = index === activeIndex;
-                return (
-                  <button
-                    key={spot.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isSelected}
-                    onClick={() => setActiveIndex(index)}
-                    className={`group text-left rounded-lg overflow-hidden border-2 bg-white transition-all duration-150 cursor-pointer flex flex-col ${
-                      isSelected
-                        ? 'border-light-secondary shadow-sm scale-[1.01]'
-                        : 'border-light-outline-variant opacity-80 hover:opacity-100 hover:border-light-primary/50'
-                    }`}
-                  >
-                    <img
-                      src={spot.image}
-                      alt=""
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-14 object-cover"
-                    />
-                    <span
-                      className={`px-1.5 py-1 font-label text-[0.625rem] font-bold leading-tight truncate w-full ${
-                        isSelected ? 'text-light-secondary' : 'text-light-on-surface'
-                      }`}
-                    >
-                      {spot.name}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
           </div>
 
           {/* Right Column: Interactive Island Map Pinpointing Selected Place */}
-          <div className="col-span-6 rounded-xl bg-dark-surface text-dark-on-surface border border-dark-outline-variant p-4 shadow-md flex flex-col gap-3">
+          <div className="col-span-6 rounded-xl bg-dark-surface text-dark-on-surface border border-dark-outline-variant p-4 shadow-md flex flex-col justify-between gap-3">
             <div className="flex items-center justify-between gap-2 border-b border-dark-outline-variant pb-2">
               <div className="flex items-center gap-1.5 min-w-0">
                 <Compass className="h-3.5 w-3.5 text-ochre shrink-0" aria-hidden="true" />
@@ -347,6 +307,56 @@ export function ExploreTenerifeSection() {
               </div>
             </div>
           </div>
+        </div>
+
+        {/* Full-Width Single Expanding Horizontal Line Beneath Showcase & Map */}
+        <div
+          className="flex items-stretch gap-1.5 w-full h-[6.5rem]"
+          role="tablist"
+          aria-label="Tenerife extra-day destinations"
+        >
+          {EXPLORE_SPOTS.map((spot, index) => {
+            const isSelected = index === activeIndex;
+            return (
+              <button
+                key={spot.id}
+                type="button"
+                role="tab"
+                aria-selected={isSelected}
+                onClick={() => setActiveIndex(index)}
+                className={`group relative min-w-0 rounded-lg overflow-hidden border-2 transition-all duration-300 ease-out cursor-pointer text-left ${
+                  isSelected
+                    ? 'flex-[3] border-light-secondary shadow-md'
+                    : 'flex-1 hover:flex-[2.2] border-light-outline-variant opacity-80 hover:opacity-100 hover:border-light-primary/60'
+                }`}
+              >
+                <img
+                  src={spot.image}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
+                />
+                <div
+                  className={`absolute inset-0 transition-opacity duration-300 pointer-events-none ${
+                    isSelected
+                      ? 'bg-gradient-to-t from-black/85 via-black/25 to-transparent'
+                      : 'bg-gradient-to-t from-black/80 via-black/30 to-black/15 group-hover:via-black/20'
+                  }`}
+                />
+                <div className="absolute inset-x-0 bottom-0 p-2 flex flex-col justify-end">
+                  {isSelected && (
+                    <span className="font-mono text-[0.5625rem] font-bold uppercase tracking-wider text-ochre leading-none mb-0.5 truncate">
+                      {spot.shortNote}
+                    </span>
+                  )}
+                  <span className="font-label text-[0.6875rem] font-bold text-white leading-tight truncate">
+                    {spot.name}
+                  </span>
+                </div>
+              </button>
+            );
+          })}
         </div>
       </div>
     </section>

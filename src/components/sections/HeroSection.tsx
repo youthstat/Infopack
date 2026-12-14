@@ -13,10 +13,53 @@ export function HeroSection() {
   return (
     <header id="top" className="bg-dark-surface text-dark-on-surface pb-5">
       <div className="max-w-6xl mx-auto px-4 pt-5 pb-2 flex flex-col gap-4">
-        <div className="flex flex-row items-end justify-between gap-4">
+        {/* Mobile Hero Header */}
+        <div className="md:hidden flex flex-col gap-2">
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0 flex-1">
+              <p className="font-label text-[0.6875rem] font-medium text-ochre tracking-widest uppercase leading-snug">
+                <span className="block">Stress Management for Youth Workers</span>
+                <span className="block text-dark-on-surface-variant">
+                  Tenerife · Puerto de la Cruz
+                </span>
+              </p>
+            </div>
+
+            <div className="-mt-1 inline-flex items-stretch rounded-lg border border-ochre/60 bg-dark-surface-container overflow-hidden shadow-md shrink-0">
+              <div className="bg-ochre px-2.5 py-1 flex items-center justify-center text-obsidian leading-none shrink-0">
+                <span className="font-display text-base font-extrabold tracking-tight">
+                  13–20
+                </span>
+              </div>
+              <div className="px-2.5 py-1 flex flex-col justify-center text-left">
+                <span className="font-mono text-[0.625rem] font-bold uppercase tracking-widest text-ochre leading-none">
+                  FEBRUARY
+                </span>
+                <span className="font-mono text-[0.6875rem] font-bold text-white leading-none mt-0.5">
+                  2027
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <h1 className="font-display font-extrabold text-dark-on-surface hero-kinetic-title uppercase">
+            <span className="block whitespace-nowrap">
+              <span className="kinetic-word">Empower</span>{' '}
+              <span className="kinetic-word text-terracotta">&amp;</span>
+            </span>
+            <span className="block kinetic-word">Recharge</span>
+          </h1>
+
+          <p className="font-body text-[0.78125rem] leading-snug text-dark-on-surface-variant max-w-[92%]">
+            From burnout to balance: pause, breathe, and keep showing up without burning out.
+          </p>
+        </div>
+
+        {/* Desktop Hero Header (Restored with 2027) */}
+        <div className="hidden md:flex flex-row items-end justify-between gap-4">
           <div className="min-w-0">
             <p className="font-label text-[0.6875rem] font-medium text-ochre tracking-widest uppercase mb-1">
-              Stress Management for Youth Workers · Tenerife · 13-20 Feb 2026
+              Stress Management for Youth Workers · Tenerife · 13-20 Feb 2027
             </p>
             <h1 className="font-display font-extrabold text-dark-on-surface hero-kinetic-title uppercase">
               <span className="block whitespace-nowrap">
@@ -26,7 +69,7 @@ export function HeroSection() {
               <span className="block kinetic-word">Recharge</span>
             </h1>
           </div>
-          <div className="flex flex-col items-end gap-2.5 shrink-0 max-w-[50%] md:max-w-md">
+          <div className="flex flex-col items-end gap-2.5 shrink-0 max-w-md">
             <div className="inline-flex items-stretch rounded-lg border border-ochre/60 bg-dark-surface-container overflow-hidden shadow-md">
               <div className="bg-ochre px-3 py-1.5 flex items-center justify-center text-obsidian leading-none shrink-0">
                 <span className="font-display text-xl font-extrabold tracking-tight">
@@ -38,7 +81,7 @@ export function HeroSection() {
                   FEBRUARY
                 </span>
                 <span className="font-mono text-xs font-bold text-white leading-none mt-1">
-                  2026
+                  2027
                 </span>
               </div>
             </div>
@@ -108,7 +151,7 @@ export function HeroSection() {
             onClick={() => scrollTo('good-to-know')}
             className="font-label text-[0.6875rem] tracking-wider uppercase hover:text-ochre transition-colors cursor-pointer whitespace-nowrap"
           >
-            13 / 02 / 2026 - 20 / 02 / 2026
+            13 / 02 / 2027 - 20 / 02 / 2027
           </button>
         </div>
       </div>

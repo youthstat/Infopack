@@ -15,8 +15,10 @@ export function ScheduleSection() {
         {/* Heading + Editorial Schedule Release Note */}
         <div className="grid grid-cols-12 gap-6 items-end">
           <div className="col-span-5">
-            <h2 className="poster-section-title text-light-on-surface uppercase leading-none whitespace-nowrap">
-              WEEK <span className="text-light-primary">RHYTHM</span>
+            <h2 className="poster-section-title text-light-on-surface uppercase leading-none md:whitespace-nowrap">
+              WEEK
+              <br className="md:hidden" />{' '}
+              <span className="text-light-primary">RHYTHM</span>
             </h2>
           </div>
 
@@ -30,40 +32,40 @@ export function ScheduleSection() {
         </div>
 
         {/* Three Date Blocks: Arrival, Activity Days, Departure */}
-        <div className="grid grid-cols-3 divide-x divide-light-outline-variant border-y border-light-outline-variant">
-          <article className="py-4 pr-4 flex flex-col gap-1">
-            <span className="font-label text-[0.6875rem] font-semibold tracking-wider uppercase text-light-secondary">
-              ARRIVAL · 13 FEB 2026
+        <div className="grid grid-cols-[minmax(0,0.85fr)_minmax(0,1.3fr)_minmax(0,0.85fr)] md:grid-cols-3 divide-x divide-light-outline-variant border-y border-light-outline-variant">
+          <article className="py-4 pr-2.5 md:pr-4 flex flex-col gap-1 min-w-0">
+            <span className="font-label text-[0.625rem] md:text-[0.6875rem] font-semibold tracking-wider uppercase text-light-secondary">
+              ARRIVAL · 13 FEB 2027
             </span>
-            <h3 className="font-title text-base font-bold text-light-on-surface leading-tight">
+            <h3 className="font-title text-sm md:text-base font-bold text-light-on-surface leading-tight">
               Arrival &amp; Welcome
             </h3>
-            <p className="font-body text-[0.8125rem] leading-snug text-light-on-surface-variant">
+            <p className="font-body text-[0.75rem] md:text-[0.8125rem] leading-snug text-light-on-surface-variant">
               Check-in at BLUESEA Puerto Resort and an informal welcome evening to meet the group.
             </p>
           </article>
 
-          <article className="py-4 px-4 flex flex-col gap-1">
-            <span className="font-label text-[0.6875rem] font-semibold tracking-wider uppercase text-light-primary">
-              ACTIVITY DAYS · 14-19 FEB 2026
+          <article className="py-4 px-3 md:px-4 flex flex-col gap-1 min-w-0">
+            <span className="font-label text-[0.625rem] md:text-[0.6875rem] font-semibold tracking-wider uppercase text-light-primary">
+              ACTIVITY DAYS · 14-19 FEB 2027
             </span>
-            <h3 className="font-title text-base font-bold text-light-on-surface leading-tight">
+            <h3 className="font-title text-sm md:text-base font-bold text-light-on-surface leading-tight">
               Core Labs
             </h3>
-            <p className="font-body text-[0.8125rem] leading-snug text-light-on-surface-variant">
+            <p className="font-body text-[0.75rem] md:text-[0.8125rem] leading-snug text-light-on-surface-variant">
               Six activity days of experiential workshops, reflection circles, outdoor recovery
               moments, and co-creation sprints.
             </p>
           </article>
 
-          <article className="py-4 pl-4 flex flex-col gap-1">
-            <span className="font-label text-[0.6875rem] font-semibold tracking-wider uppercase text-light-tertiary">
-              DEPARTURE · 20 FEB 2026
+          <article className="py-4 pl-2.5 md:pl-4 flex flex-col gap-1 min-w-0">
+            <span className="font-label text-[0.625rem] md:text-[0.6875rem] font-semibold tracking-wider uppercase text-light-tertiary">
+              DEPARTURE · 20 FEB 2027
             </span>
-            <h3 className="font-title text-base font-bold text-light-on-surface leading-tight">
+            <h3 className="font-title text-sm md:text-base font-bold text-light-on-surface leading-tight">
               Departure
             </h3>
-            <p className="font-body text-[0.8125rem] leading-snug text-light-on-surface-variant">
+            <p className="font-body text-[0.75rem] md:text-[0.8125rem] leading-snug text-light-on-surface-variant">
               Travel home with your personal stress-mapping plan and Peer-Support Trio connections.
             </p>
           </article>

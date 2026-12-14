@@ -61,16 +61,22 @@
 
   @media (max-width: 1152px) {
     html {
-      font-size: clamp(6px, 1.38vw, 16px);
+      font-size: clamp(8.5px, 1.5vw, 16px);
     }
   }
 }
 
 @layer utilities {
   .hero-kinetic-title {
-    font-size: 3.5rem;
+    font-size: 2.65rem;
     line-height: 0.94;
     letter-spacing: -0.03em;
+  }
+
+  @media (min-width: 768px) {
+    .hero-kinetic-title {
+      font-size: 3.5rem;
+    }
   }
 
   .poster-section-title {
@@ -78,6 +84,15 @@
     font-size: 3rem;
     line-height: 0.94;
     letter-spacing: 0.01em;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
 
   .kinetic-word {

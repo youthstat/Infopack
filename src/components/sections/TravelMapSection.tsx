@@ -1,15 +1,10 @@
 import {
   Bus,
-  CalendarPlus,
   Clock,
-  CreditCard,
   ExternalLink,
   MapPin,
   Navigation,
   Plane,
-  Receipt,
-  Route,
-  Sparkles,
 } from 'lucide-react';
 import { useState } from 'react';
 import {
@@ -19,16 +14,12 @@ import {
   PARTICIPANT_COUNTRIES,
   PUERTO_BASE_COORDS,
 } from '../../data/infopackData';
-import type { AirportId, CountryCode } from '../../types/infopack';
+import type { AirportId } from '../../types/infopack';
 
 export function TravelMapSection() {
   const [selectedAirport, setSelectedAirport] = useState<AirportId | null>('TFN');
-  const [selectedCoverageCountry, setSelectedCoverageCountry] = useState<CountryCode>('PL');
 
   const activeRoute = selectedAirport ? AIRPORT_ROUTES[selectedAirport] : null;
-  const activeCountry =
-    PARTICIPANT_COUNTRIES.find((c) => c.code === selectedCoverageCountry) ??
-    PARTICIPANT_COUNTRIES[0];
 
   return (
     <section id="travel" className="bg-dark-surface text-dark-on-surface">
@@ -43,7 +34,7 @@ export function TravelMapSection() {
           </span>
         </div>
 
-        <div className="grid grid-cols-12 gap-6 items-start">
+        <div className="grid grid-cols-12 gap-6 items-stretch">
           {/* Left Column: Transfer Notice & Airport Selector */}
           <div className="col-span-5 flex flex-col gap-3.5">
             <h2 className="poster-section-title text-dark-on-surface uppercase text-balance">
@@ -125,7 +116,7 @@ export function TravelMapSection() {
                 aria-live="polite"
                 className="rounded-lg border border-dark-outline-variant bg-dark-surface-container p-3.5 flex flex-col gap-2.5"
               >
-                <div className="flex flex-wrap items-center justify-between gap-1.5 border-b border-dark-outline-variant pb-2">
+                <div className="flex items-center justify-between gap-1.5 border-b border-dark-outline-variant pb-2">
                   <div>
                     <span
                       className={`font-mono text-[0.6875rem] font-bold uppercase ${
@@ -151,7 +142,7 @@ export function TravelMapSection() {
                   </div>
                 </div>
 
-                <p className="font-body text-xs text-dark-on-surface-variant leading-snug">
+                <p className="hidden md:block font-body text-xs text-dark-on-surface-variant leading-snug">
                   {activeRoute.summary}
                 </p>
 
@@ -162,7 +153,7 @@ export function TravelMapSection() {
                       className="flex items-start gap-2 text-[0.6875rem] text-dark-on-surface leading-snug"
                     >
                       <span
-                        className={`font-mono font-bold h-4 w-4 rounded-full inline-flex items-center justify-center shrink-0 text-[0.6875rem] ${
+                        className={`font-mono font-bold h-4 w-4 rounded-full inline-flex items-center justify-center shrink-0 text-[0.625rem] ${
                           activeRoute.code === 'TFN'
                             ? 'bg-ochre text-obsidian'
                             : 'bg-sky-400 text-obsidian'
@@ -174,13 +165,6 @@ export function TravelMapSection() {
                     </li>
                   ))}
                 </ol>
-
-                <div className="rounded-md bg-dark-surface-container-low border border-dark-outline-variant/80 px-2.5 py-2 flex items-start gap-2">
-                  <CreditCard className="h-3.5 w-3.5 text-ochre shrink-0 mt-0.5" aria-hidden="true" />
-                  <p className="font-body text-[0.6875rem] text-dark-on-surface-variant leading-snug">
-                    {activeRoute.paymentNote}
-                  </p>
-                </div>
 
                 <div className="flex flex-wrap items-center gap-2 pt-0.5">
                   <a
@@ -332,18 +316,18 @@ export function TravelMapSection() {
 
               {/* Clean Status Strip Below Floating Island */}
               {activeRoute && (
-                <div className="rounded-lg border border-dark-outline-variant bg-dark-surface-container px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-[0.6875rem]">
-                  <div className="flex items-center gap-1.5">
+                <div className="rounded-lg border border-dark-outline-variant bg-dark-surface-container px-3 py-2 flex items-center justify-between gap-2 text-[0.6875rem]">
+                  <div className="flex items-center gap-1.5 min-w-0">
                     <span
-                      className={`h-2 w-2 rounded-full ${
+                      className={`h-2 w-2 rounded-full shrink-0 ${
                         activeRoute.code === 'TFN' ? 'bg-ochre' : 'bg-sky-400'
                       }`}
                     />
-                    <span className="font-semibold text-white">
+                    <span className="font-semibold text-white truncate">
                       {activeRoute.code}: {activeRoute.name} → La Paz, Puerto de la Cruz
                     </span>
                   </div>
-                  <span className="font-mono text-dark-on-surface-variant">
+                  <span className="font-mono text-dark-on-surface-variant shrink-0">
                     {activeRoute.busLine} · {activeRoute.duration}
                   </span>
                 </div>
@@ -352,13 +336,13 @@ export function TravelMapSection() {
 
             {/* Travel Reimbursement Limits */}
             <div className="border-t border-dark-outline-variant pt-4 flex flex-col gap-3">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="font-title text-base font-bold text-dark-on-surface">
-                  Maximum Travel Reimbursement Limits
-                </h3>
-                <span className="font-label text-[0.6875rem] text-ochre uppercase font-semibold">
-                  INCLUDES LOCAL TRANSIT · ROUND TRIP
+              <div className="flex flex-col gap-0.5">
+                <span className="font-label text-[0.625rem] text-ochre uppercase tracking-widest font-semibold">
+                  ROUND TRIP · INCLUDES LOCAL TRANSIT
                 </span>
+                <h3 className="font-title text-base font-bold text-dark-on-surface leading-tight">
+                  Travel Reimbursement Limits
+                </h3>
               </div>
               <p className="font-body text-[0.8125rem] text-dark-on-surface-variant leading-snug">
                 Limits cover your flights plus local transport (train/bus) from your home location
@@ -370,71 +354,78 @@ export function TravelMapSection() {
               </p>
 
               <div className="grid grid-cols-3 gap-2">
-                {PARTICIPANT_COUNTRIES.map((country) => {
-                  const isActive = country.code === selectedCoverageCountry;
-                  return (
-                    <button
-                      key={country.code}
-                      type="button"
-                      onClick={() => setSelectedCoverageCountry(country.code)}
-                      className={`text-left border-t pt-1.5 pb-1.5 px-2 rounded-b-md transition-colors cursor-pointer ${
-                        isActive
-                          ? 'border-ochre bg-dark-surface-container'
-                          : 'border-dark-outline-variant hover:bg-dark-surface-container/60'
-                      }`}
-                    >
-                      <span className="font-label text-[0.6875rem] text-dark-on-surface-variant uppercase block truncate">
-                        {country.isHost ? 'SPAIN (HOST)' : country.name}
-                      </span>
-                      <p className="font-title text-sm font-bold text-ochre mt-0.5">
-                        {country.reimbursementLimit}
-                      </p>
-                    </button>
-                  );
-                })}
+                {PARTICIPANT_COUNTRIES.map((country) => (
+                  <div
+                    key={country.code}
+                    className="border-t border-dark-outline-variant pt-1.5 pb-1 px-1"
+                  >
+                    <span className="font-label text-[0.6875rem] text-dark-on-surface-variant uppercase block truncate">
+                      {country.isHost ? 'SPAIN (HOST)' : country.name}
+                    </span>
+                    <p className="font-title text-sm font-bold text-ochre mt-0.5">
+                      {country.reimbursementLimit}
+                    </p>
+                  </div>
+                ))}
               </div>
+            </div>
 
-              <div className="rounded-lg border border-dark-outline-variant bg-dark-surface-container-low px-3 py-2 flex items-start gap-2">
-                <Receipt className="h-3.5 w-3.5 text-ochre shrink-0 mt-0.5" aria-hidden="true" />
-                <p className="font-body text-[0.6875rem] text-dark-on-surface-variant leading-snug">
-                  <span className="font-semibold text-white">
-                    {activeCountry.organization} ({activeCountry.city}):{' '}
-                  </span>
-                  Max reimbursement:{' '}
-                  <strong className="text-ochre">{activeCountry.reimbursementLimit}</strong> · keep
-                  all flight invoices, e-tickets, boarding passes &amp; local bus/train receipts.
-                </p>
-              </div>
+            {/* Public TITSA Bus Visual Reference */}
+            <div className="flex-1 flex items-center pt-1">
+              <figure className="w-full rounded-xl overflow-hidden border border-dark-outline-variant bg-dark-surface-container">
+                <div className="relative h-[10.5rem] overflow-hidden">
+                  <img
+                    src={ASSETS.titsaBus}
+                    alt="Green TITSA public bus on a palm-lined street in Puerto de la Cruz, Tenerife"
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover object-[50%_62%]"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent pointer-events-none" />
+                  <figcaption className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2">
+                    <span className="font-label text-[0.6875rem] font-semibold uppercase tracking-wider text-white">
+                      TITSA Public Bus · Look for the green buses
+                    </span>
+                    <span className="font-mono text-[0.625rem] font-bold text-ochre uppercase shrink-0">
+                      Stop: La Paz
+                    </span>
+                  </figcaption>
+                </div>
+              </figure>
             </div>
           </div>
         </div>
 
-        {/* New Block: Combined Bookings, Mainland Stopovers & Extra Days Rule */}
-        <div className="border-t border-dark-outline-variant pt-6 flex flex-col gap-3.5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <Route className="h-4 w-4 text-ochre shrink-0" aria-hidden="true" />
-              <h3 className="font-title text-base font-bold text-white uppercase tracking-wide">
+        {/* Magazine Editorial Spread: Flexible Flight Connections & Extra Days */}
+        <div className="border-t border-dark-outline-variant pt-6 flex flex-col gap-4">
+          <div className="flex items-end justify-between gap-4">
+            <div className="flex flex-col gap-1">
+              <span className="font-label text-[0.6875rem] font-semibold uppercase tracking-[0.2em] text-ochre">
+                TRAVEL PLANNING FEATURE · ROUTE FLEXIBILITY
+              </span>
+              <h3 className="font-display text-xl font-extrabold text-white uppercase tracking-tight leading-none">
                 Flexible Flight Connections &amp; Extra Days
               </h3>
             </div>
-            <span className="font-mono text-[0.6875rem] font-bold uppercase text-terracotta">
-              UP TO MAX. 6 EXTRA DAYS COMBINED · EXTRA STAYS SELF-FUNDED
+            <span className="font-mono text-[0.6875rem] font-bold uppercase tracking-wider text-terracotta whitespace-nowrap">
+              MAX. 6 EXTRA DAYS COMBINED · SELF-FUNDED
             </span>
           </div>
 
-          <div className="grid grid-cols-3 gap-4">
-            <article className="rounded-xl border border-dark-outline-variant bg-dark-surface-container p-4 flex flex-col gap-2">
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[0.6875rem] font-bold uppercase text-ochre">
-                  01 · Split Bookings
+          <div className="grid grid-cols-3 divide-x divide-dark-outline-variant border-y border-dark-outline-variant">
+            <article className="py-4 pr-4 flex flex-col gap-2">
+              <div className="flex items-baseline justify-between gap-2 border-b border-dark-outline-variant/60 pb-2">
+                <span className="font-display text-2xl font-extrabold leading-none text-ochre">
+                  01
                 </span>
-                <Plane className="h-3.5 w-3.5 text-ochre shrink-0" aria-hidden="true" />
+                <span className="font-label text-[0.625rem] font-semibold uppercase tracking-widest text-dark-on-surface-variant">
+                  Split Bookings
+                </span>
               </div>
-              <h4 className="font-title text-sm font-bold text-white leading-snug">
+              <h4 className="font-title text-base font-bold text-white leading-tight">
                 Combine 2+ Bookings via Mainland Spain
               </h4>
-              <p className="font-body text-xs leading-relaxed text-dark-on-surface-variant">
+              <p className="font-body text-[0.8125rem] leading-snug text-dark-on-surface-variant">
                 No direct flight to Tenerife? Combine two or more bookings: fly from your city to{' '}
                 <strong className="text-white">Barcelona, Madrid, Valencia, or Malaga</strong> (and
                 back), then take a separate segment to <strong className="text-white">TFN or TFS</strong>.
@@ -443,17 +434,19 @@ export function TravelMapSection() {
               </p>
             </article>
 
-            <article className="rounded-xl border border-dark-outline-variant bg-dark-surface-container p-4 flex flex-col gap-2">
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[0.6875rem] font-bold uppercase text-ochre">
-                  02 · Island Extra Days
+            <article className="py-4 px-4 flex flex-col gap-2">
+              <div className="flex items-baseline justify-between gap-2 border-b border-dark-outline-variant/60 pb-2">
+                <span className="font-display text-2xl font-extrabold leading-none text-ochre">
+                  02
                 </span>
-                <Sparkles className="h-3.5 w-3.5 text-ochre shrink-0" aria-hidden="true" />
+                <span className="font-label text-[0.625rem] font-semibold uppercase tracking-widest text-dark-on-surface-variant">
+                  Island Extra Days
+                </span>
               </div>
-              <h4 className="font-title text-sm font-bold text-white leading-snug">
+              <h4 className="font-title text-base font-bold text-white leading-tight">
                 2–3 Extra Days on Tenerife
               </h4>
-              <p className="font-body text-xs leading-relaxed text-dark-on-surface-variant">
+              <p className="font-body text-[0.8125rem] leading-snug text-dark-on-surface-variant">
                 You may also spend <strong className="text-ochre">2–3 extra days</strong> on
                 Tenerife before or after the training course. We encourage exploring and staying in{' '}
                 <strong className="text-white">Buenavista del Norte</strong> (volcanic cliffs &amp;
@@ -462,17 +455,19 @@ export function TravelMapSection() {
               </p>
             </article>
 
-            <article className="rounded-xl border border-dark-outline-variant bg-dark-surface-container p-4 flex flex-col gap-2">
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[0.6875rem] font-bold uppercase text-terracotta">
-                  03 · 6-Day Cap &amp; Costs
+            <article className="py-4 pl-4 flex flex-col gap-2">
+              <div className="flex items-baseline justify-between gap-2 border-b border-dark-outline-variant/60 pb-2">
+                <span className="font-display text-2xl font-extrabold leading-none text-terracotta">
+                  03
                 </span>
-                <CalendarPlus className="h-3.5 w-3.5 text-terracotta shrink-0" aria-hidden="true" />
+                <span className="font-label text-[0.625rem] font-semibold uppercase tracking-widest text-dark-on-surface-variant">
+                  6-Day Cap &amp; Costs
+                </span>
               </div>
-              <h4 className="font-title text-sm font-bold text-white leading-snug">
+              <h4 className="font-title text-base font-bold text-white leading-tight">
                 Max. 6 Extra Days · Self-Funded Stay
               </h4>
-              <p className="font-body text-xs leading-relaxed text-dark-on-surface-variant">
+              <p className="font-body text-[0.8125rem] leading-snug text-dark-on-surface-variant">
                 If needed, you can use up to <strong className="text-white">max. 6 extra days</strong>{' '}
                 total to find the most economical flights and explore both mainland Spain and
                 Tenerife. All extra-day expenses (accommodation, food, local transport) are covered

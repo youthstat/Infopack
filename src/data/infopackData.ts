@@ -21,6 +21,7 @@ export const ASSETS = {
   aboutVillage: `${BASE}assets/aistudio/about_village.webp`,
   outcomesValley: `${BASE}assets/aistudio/outcomes_valley.webp`,
   tenerifeMap: `${BASE}assets/aistudio/tenerife_map.webp`,
+  titsaBus: `${BASE}assets/aistudio/______________2026-12-14_204634_fe09b506.png`,
   venuePool: `${BASE}assets/aistudio/venue_pool.webp`,
   venueEntrance: `${BASE}assets/aistudio/venue_entrance.webp`,
   venueRoom: `${BASE}assets/aistudio/venue_room.webp`,
@@ -550,7 +551,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'faq-accommodation',
     question: 'How are rooms and meals arranged at BLUESEA Puerto Resort?',
     answer:
-      'Accommodation in shared rooms and full-board meals (breakfast, lunch, dinner, plus workshop coffee breaks) are covered 100% by the Erasmus+ grant during project dates (13-20 Feb 2026) with zero participation fee. Extra-day stays before or after are self-funded.',
+      'Accommodation in shared rooms and full-board meals (breakfast, lunch, dinner, plus workshop coffee breaks) are covered 100% by the Erasmus+ grant during project dates (13-20 Feb 2027) with zero participation fee. Extra-day stays before or after are self-funded.',
   },
   {
     id: 'faq-reimbursement',
