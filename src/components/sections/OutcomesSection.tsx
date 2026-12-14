@@ -49,10 +49,8 @@ export function OutcomesSection() {
           </div>
 
           <div className="col-span-7 flex flex-col gap-3.5">
-            <h2 className="poster-section-title text-white uppercase">
-              WHAT YOU
-              <br />
-              <span className="text-ochre">LEAVE WITH</span>
+            <h2 className="poster-section-title text-white uppercase whitespace-nowrap">
+              WHAT YOU <span className="text-ochre">LEAVE WITH</span>
             </h2>
 
             <div className="divide-y divide-white/20 border-y border-white/20">

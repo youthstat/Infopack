@@ -179,10 +179,8 @@ export function GoodToKnowSection() {
           {/* Left Column: Heading + Live Real-Time Weather Widget */}
           <div className="col-span-5 flex flex-col gap-3.5">
             <div>
-              <h2 className="poster-section-title text-white uppercase text-balance">
-                GOOD TO
-                <br />
-                <span className="text-ochre">KNOW</span>
+              <h2 className="poster-section-title text-white uppercase whitespace-nowrap">
+                GOOD TO <span className="text-ochre">KNOW</span>
               </h2>
               <p className="font-body text-[0.875rem] leading-snug text-light-on-primary-container mt-2 text-pretty">
                 Check the current weather conditions in Puerto de la Cruz and pack smartly for

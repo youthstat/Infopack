@@ -15,10 +15,8 @@ export function ScheduleSection() {
         {/* Heading + Editorial Schedule Release Note */}
         <div className="grid grid-cols-12 gap-6 items-end">
           <div className="col-span-5">
-            <h2 className="poster-section-title text-light-on-surface uppercase leading-none">
-              WEEK
-              <br />
-              <span className="text-light-primary">RHYTHM</span>
+            <h2 className="poster-section-title text-light-on-surface uppercase leading-none whitespace-nowrap">
+              WEEK <span className="text-light-primary">RHYTHM</span>
             </h2>
           </div>
 

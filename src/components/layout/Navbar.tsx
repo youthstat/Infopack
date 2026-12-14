@@ -31,7 +31,7 @@ export function Navbar({ activeSectionId }: NavbarProps) {
           <BrandLogo size="xs" tone="dark" />
         </a>
 
-        <div className="flex items-center justify-center gap-3 lg:gap-5 text-dark-on-surface min-w-0">
+        <div className="flex items-center justify-center gap-3 md:gap-4 lg:gap-6 text-dark-on-surface min-w-0">
           {NAV_ITEMS.map((item) => {
             const isActive = activeSectionId === item.id;
             return (
@@ -42,7 +42,7 @@ export function Navbar({ activeSectionId }: NavbarProps) {
                   e.preventDefault();
                   handleLinkClick(item.href);
                 }}
-                className={`font-label text-xs font-semibold tracking-wide whitespace-nowrap transition-colors duration-200 shrink-0 ${
+                className={`font-label text-[0.875rem] font-semibold tracking-wide whitespace-nowrap transition-colors duration-200 shrink-0 ${
                   isActive
                     ? 'text-ochre'
                     : 'text-dark-on-surface hover:text-dark-secondary'
