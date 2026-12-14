@@ -17,29 +17,30 @@ export function AboutSection() {
           </span>
         </div>
 
-        <div className="grid grid-cols-12 gap-6 items-center">
-          {/* Monumental Poster Type + Cropped Sunlit Mountain Village Photo */}
-          <div className="col-span-6 relative flex flex-col items-center">
-            <p className="poster-section-title text-white uppercase text-center select-none mb-1.5 whitespace-nowrap">
-              ABOUT THE PROJECT
-            </p>
-            <div className="w-full rounded-xl overflow-hidden shadow-lg bg-ocean-blue aspect-[3/2]">
+        <h2 className="poster-section-title text-white uppercase leading-none">
+          ABOUT THE <span className="text-ochre">PROJECT</span>
+        </h2>
+
+        <div className="grid grid-cols-12 gap-6 items-stretch">
+          {/* Sunlit Mountain Village Photo matched to text column height */}
+          <div className="col-span-6">
+            <div className="relative w-full h-full min-h-[13rem] rounded-xl overflow-hidden shadow-lg bg-ocean-blue">
               <img
                 src={ASSETS.aboutVillage}
                 alt="Sunlit mountain village perched above green valleys and the Atlantic Ocean in Tenerife"
                 referrerPolicy="no-referrer"
                 loading="lazy"
                 decoding="async"
-                className="w-full h-full object-cover object-center"
+                className="absolute inset-0 w-full h-full object-cover object-center"
               />
             </div>
           </div>
 
           {/* About Copy */}
-          <div className="col-span-6 flex flex-col gap-3.5">
-            <h2 className="font-headline text-[1.875rem] leading-[2.1rem] font-bold text-white text-balance">
+          <div className="col-span-6 flex flex-col justify-center gap-3.5">
+            <h3 className="font-headline text-[1.875rem] leading-[2.1rem] font-bold text-white text-balance">
               From Burnout to Balance
-            </h2>
+            </h3>
             <p className="font-body text-[0.9375rem] leading-snug text-white/95 text-pretty">
               Youth work is demanding, and you give your energy to others every day. Across our
               six-country needs survey, 78% to 92% of surveyed youth workers reported frequent

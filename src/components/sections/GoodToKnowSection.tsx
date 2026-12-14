@@ -348,20 +348,15 @@ export function GoodToKnowSection() {
                     >
                       {isChecked && <Check className="h-2.5 w-2.5" aria-hidden="true" />}
                     </span>
-                    <div className="flex flex-col gap-0.5 min-w-0">
-                      <span
-                        className={`font-body text-xs font-semibold leading-tight ${
-                          isChecked
-                            ? 'line-through text-light-on-primary-container/70'
-                            : 'text-white'
-                        }`}
-                      >
-                        {item.label}
-                      </span>
-                      <span className="font-body text-[0.6875rem] text-light-on-primary-container/90 leading-snug">
-                        {item.note}
-                      </span>
-                    </div>
+                    <span
+                      className={`font-body text-xs font-semibold leading-snug ${
+                        isChecked
+                          ? 'line-through text-light-on-primary-container/70'
+                          : 'text-white'
+                      }`}
+                    >
+                      {item.label}
+                    </span>
                   </button>
                 );
               })}

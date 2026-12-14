@@ -9,6 +9,7 @@ import { GoodToKnowSection } from './components/sections/GoodToKnowSection';
 import { HeroSection } from './components/sections/HeroSection';
 import { OutcomesSection } from './components/sections/OutcomesSection';
 import { ParticipantsSection } from './components/sections/ParticipantsSection';
+import { ScheduleSection } from './components/sections/ScheduleSection';
 import { TravelMapSection } from './components/sections/TravelMapSection';
 import { VenueSection } from './components/sections/VenueSection';
 import { NAV_ITEMS } from './data/infopackData';
@@ -52,6 +53,7 @@ export default function App() {
         <AboutSection />
         <ParticipantsSection />
         <GoalsSection />
+        <ScheduleSection />
         <OutcomesSection />
         <VenueSection />
         <TravelMapSection />

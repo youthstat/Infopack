@@ -44,12 +44,12 @@ interface EuCoFundedBadgeProps {
 
 export function EuCoFundedBadge({ compact = false }: EuCoFundedBadgeProps) {
   return (
-    <div className="inline-flex items-center rounded bg-white px-1.5 py-0.5 shrink-0">
+    <div className="inline-flex items-center rounded bg-white px-2 py-0.5 shrink-0">
       <img
         src={ASSETS.erasmusLogo}
         alt="Co-funded by the Erasmus+ Programme of the European Union"
         decoding="async"
-        className={`${compact ? 'h-4' : 'h-6'} w-auto object-contain block`}
+        className={`${compact ? 'h-6' : 'h-8'} w-auto object-contain block`}
       />
     </div>
   );

@@ -36,7 +36,7 @@ export function HeroSection() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: 'easeOut' }}
-          className="relative rounded-xl overflow-hidden bg-dark-surface-container border border-dark-outline-variant/60 aspect-[12/5]"
+          className="relative rounded-xl overflow-hidden bg-dark-surface-container border border-dark-outline-variant/60 aspect-[16/5]"
         >
           <img
             src={ASSETS.heroCover}
@@ -49,11 +49,11 @@ export function HeroSection() {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-dark-surface/85 via-dark-surface/20 to-transparent pointer-events-none" />
 
-          <div className="absolute bottom-4 left-5 right-5 flex items-center justify-between gap-4">
+          <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between gap-4">
             <button
               type="button"
               onClick={() => scrollTo('why')}
-              className="inline-flex items-center justify-center gap-1.5 rounded-full bg-light-secondary px-5 py-2.5 text-white font-label text-xs font-semibold transition-transform duration-200 hover:scale-[1.03] hover:bg-terracotta cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-1.5 rounded-full bg-light-secondary px-4 py-2 text-white font-label text-xs font-semibold transition-transform duration-200 hover:scale-[1.03] hover:bg-terracotta cursor-pointer whitespace-nowrap"
             >
               <span>Read the Infopack</span>
               <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
