@@ -22,6 +22,7 @@ export function BrandLogo({ size = 'xs', tone = 'dark' }: BrandLogoProps) {
       <img
         src={ASSETS.projectLogo}
         alt="Empower and Recharge project emblem"
+        decoding="async"
         className={`${iconHeight} w-auto object-contain shrink-0`}
       />
       <div
@@ -47,6 +48,7 @@ export function EuCoFundedBadge({ compact = false }: EuCoFundedBadgeProps) {
       <img
         src={ASSETS.erasmusLogo}
         alt="Co-funded by the Erasmus+ Programme of the European Union"
+        decoding="async"
         className={`${compact ? 'h-4' : 'h-6'} w-auto object-contain block`}
       />
     </div>

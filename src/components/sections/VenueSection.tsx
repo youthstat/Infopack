@@ -52,6 +52,8 @@ export function VenueSection() {
                       src={photo.src}
                       alt={photo.alt}
                       referrerPolicy="no-referrer"
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-[19rem] object-cover bg-light-surface-container"
                     />
                     <figcaption className="bg-white px-4 py-2.5 flex items-center justify-between gap-2 border-t border-light-outline-variant">
@@ -128,6 +130,8 @@ export function VenueSection() {
                       src={photo.src}
                       alt=""
                       referrerPolicy="no-referrer"
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-10 object-cover"
                     />
                   </button>

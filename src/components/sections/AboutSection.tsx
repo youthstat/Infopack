@@ -28,6 +28,8 @@ export function AboutSection() {
                 src={ASSETS.aboutVillage}
                 alt="Sunlit mountain village perched above green valleys and the Atlantic Ocean in Tenerife"
                 referrerPolicy="no-referrer"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover object-center"
               />
             </div>

@@ -205,6 +205,8 @@ export function TravelMapSection() {
                   src={ASSETS.tenerifeMap}
                   alt="Isolated map of Tenerife island showing Tenerife North Airport (TFN), Tenerife South Airport (TFS), and Puerto de la Cruz"
                   referrerPolicy="no-referrer"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-auto block select-none drop-shadow-[0_24px_40px_rgba(0,0,0,0.65)]"
                 />
 

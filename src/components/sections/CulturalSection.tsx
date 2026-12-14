@@ -111,6 +111,8 @@ export function CulturalSection() {
                   <img
                     src={item.image}
                     alt={`${item.country} souvenir examples: ${item.label}`}
+                    loading="lazy"
+                    decoding="async"
                     className="max-h-full max-w-full object-contain drop-shadow-sm hover:scale-105 transition-transform duration-200"
                   />
                 </div>

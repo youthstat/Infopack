@@ -42,6 +42,9 @@ export function HeroSection() {
             src={ASSETS.heroCover}
             alt="Aerial view of Tenerife volcanic black-sand coastline and Atlantic surf"
             referrerPolicy="no-referrer"
+            loading="eager"
+            decoding="async"
+            fetchPriority="high"
             className="w-full h-full object-cover object-center"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-dark-surface/85 via-dark-surface/20 to-transparent pointer-events-none" />

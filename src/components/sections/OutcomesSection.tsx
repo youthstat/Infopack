@@ -38,6 +38,8 @@ export function OutcomesSection() {
                 src={ASSETS.outcomesValley}
                 alt="Golden sunset light over a tropical mountain valley overlooking the ocean in Tenerife"
                 referrerPolicy="no-referrer"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-[19rem] object-cover object-center"
               />
               <figcaption className="bg-dark-surface/65 px-3 py-2 font-label text-[0.6875rem] tracking-wider uppercase text-ochre leading-tight">
