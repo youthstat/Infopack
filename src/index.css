@@ -52,17 +52,31 @@
   --font-mono: "Space Mono", monospace;
 }
 
+@layer base {
+  html,
+  body {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  @media (max-width: 1152px) {
+    html {
+      font-size: clamp(6px, 1.38vw, 16px);
+    }
+  }
+}
+
 @layer utilities {
   .hero-kinetic-title {
-    font-size: clamp(2.15rem, 6.2vw, 5.25rem);
+    font-size: 3.5rem;
     line-height: 0.94;
     letter-spacing: -0.03em;
   }
 
   .poster-section-title {
     font-family: "Anton", "Syne", sans-serif;
-    font-size: clamp(2.6rem, 5vw, 4.75rem);
-    line-height: 0.92;
+    font-size: 3rem;
+    line-height: 0.94;
     letter-spacing: 0.01em;
   }
 
