@@ -26,9 +26,26 @@ export function HeroSection() {
               <span className="block kinetic-word">Recharge</span>
             </h1>
           </div>
-          <p className="font-body text-[0.875rem] leading-snug text-dark-on-surface-variant max-w-[44%] md:max-w-md text-right shrink-0">
-            From burnout to balance: pause, breathe, and keep showing up without burning out.
-          </p>
+          <div className="flex flex-col items-end gap-2.5 shrink-0 max-w-[50%] md:max-w-md">
+            <div className="inline-flex items-stretch rounded-lg border border-ochre/60 bg-dark-surface-container overflow-hidden shadow-md">
+              <div className="bg-ochre px-3 py-1.5 flex items-center justify-center text-obsidian leading-none shrink-0">
+                <span className="font-display text-xl font-extrabold tracking-tight">
+                  13–20
+                </span>
+              </div>
+              <div className="px-3 py-1.5 flex flex-col justify-center text-left">
+                <span className="font-mono text-[0.6875rem] font-bold uppercase tracking-widest text-ochre leading-none">
+                  FEBRUARY
+                </span>
+                <span className="font-mono text-xs font-bold text-white leading-none mt-1">
+                  2026
+                </span>
+              </div>
+            </div>
+            <p className="font-body text-[0.875rem] leading-snug text-dark-on-surface-variant text-right">
+              From burnout to balance: pause, breathe, and keep showing up without burning out.
+            </p>
+          </div>
         </div>
 
         {/* Sculpted Poster Photo Frame */}

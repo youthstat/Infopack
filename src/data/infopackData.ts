@@ -2,6 +2,7 @@ import type {
   AirportRoute,
   CountryCohort,
   CulturalPhoto,
+  ExploreSpot,
   FaqItem,
   GoalItem,
   NavItem,
@@ -35,6 +36,14 @@ export const ASSETS = {
   culturalGeorgia: `${BASE}assets/aistudio/5262805801150128508_93b8c513.jpg`,
   culturalBuffet: `${BASE}assets/aistudio/5262805801150128510_55b82feb.jpg`,
   culturalHeritage: `${BASE}assets/aistudio/5262805801150128506_d810ebc2.jpg`,
+  exploreSantaCruz: `${BASE}assets/aistudio/Santa_Cruz_de_Tenerife_09fd7958.jpg`,
+  exploreLosCristianos: `${BASE}assets/aistudio/download__4__af101141.jpg`,
+  exploreBuenavista: `${BASE}assets/aistudio/download__1__4ede87b3.jpg`,
+  exploreTeide: `${BASE}assets/aistudio/Teide_d9f18927.jpg`,
+  exploreTajao: `${BASE}assets/aistudio/download__3__0c94087e.jpg`,
+  explorePlayaJardin: `${BASE}assets/aistudio/__Qu__ver_y_hacer_en_el_Puerto_de_la_Cruz___Travelling_to_live_c9d9f8d3.jpg`,
+  exploreAgathaStairs: `${BASE}assets/aistudio/download_0de5c6f9.jpg`,
+  explorePuertoOldTown: `${BASE}assets/aistudio/Colourful_houses_and_palm_trees_in_Puerto_de_la_Cruz_town_in_Tenerife__Spain_f9530c1f.jpg`,
 } as const;
 
 export const CULTURAL_PHOTOS: CulturalPhoto[] = [
@@ -106,11 +115,20 @@ export const SOUVENIR_EXAMPLES = [
 export const BLUESEA_MAPS_URL =
   'https://www.google.com/maps/place/BLUESEA+Puerto+Resort/@28.4152175,-16.537223,17z/data=!3m1!5s0xc6a7ff56ec48a75:0xccbe8808b34cadcd!4m9!3m8!1s0xc6a7ff5569c7025:0x7fc32d4da3f584a1!5m2!4m1!1i2!8m2!3d28.4152175!4d-16.5346481!16s%2Fg%2F1vnnknn3?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D';
 
+export const LA_PAZ_MAPS_URL = 'https://maps.app.goo.gl/9sV2fsjUtW9e1S2r8';
+
+export const MOOVIT_LINE_30_URL =
+  'https://moovitapp.com/index/en/public_transit-time-30-Tenerife-1422-11388-1070689-3593259-0';
+
+export const MOOVIT_LINE_343_URL =
+  'https://moovitapp.com/index/en/public_transit-line-343-Tenerife-1422-11388-469329-1';
+
 export const NAV_ITEMS: NavItem[] = [
   { id: 'why', label: 'About', href: '#why' },
   { id: 'participants', label: 'Participants', href: '#participants' },
   { id: 'venue', label: 'Venue', href: '#venue' },
   { id: 'travel', label: 'Travel', href: '#travel' },
+  { id: 'explore', label: 'Free Days', href: '#explore' },
   { id: 'good-to-know', label: 'Good to Know', href: '#good-to-know' },
   { id: 'contact', label: 'Contact', href: '#contact' },
 ];
@@ -126,7 +144,7 @@ export const PARTICIPANT_COUNTRIES: CountryCohort[] = [
     city: 'La Orotava, Tenerife',
     participantsCount: 3,
     ageRequirement: '3 youth workers (18+)',
-    reimbursementLimit: '0 €',
+    reimbursementLimit: '0 EUR',
   },
   {
     code: 'RO',
@@ -137,7 +155,7 @@ export const PARTICIPANT_COUNTRIES: CountryCohort[] = [
     city: 'Corbeanca, Ilfov',
     participantsCount: 3,
     ageRequirement: '3 youth workers (18+)',
-    reimbursementLimit: '0 €',
+    reimbursementLimit: '395 EUR',
   },
   {
     code: 'UA',
@@ -148,7 +166,7 @@ export const PARTICIPANT_COUNTRIES: CountryCohort[] = [
     city: 'Dnipro',
     participantsCount: 3,
     ageRequirement: '3 youth workers (18+)',
-    reimbursementLimit: '0 €',
+    reimbursementLimit: '580 EUR',
   },
   {
     code: 'GE',
@@ -159,7 +177,7 @@ export const PARTICIPANT_COUNTRIES: CountryCohort[] = [
     city: 'Tbilisi',
     participantsCount: 3,
     ageRequirement: '3 youth workers (18+)',
-    reimbursementLimit: '0 €',
+    reimbursementLimit: '580 EUR',
   },
   {
     code: 'PL',
@@ -170,7 +188,7 @@ export const PARTICIPANT_COUNTRIES: CountryCohort[] = [
     city: 'Gdynia',
     participantsCount: 3,
     ageRequirement: '3 youth workers (18+)',
-    reimbursementLimit: '0 €',
+    reimbursementLimit: '395 EUR',
   },
   {
     code: 'JO',
@@ -181,7 +199,7 @@ export const PARTICIPANT_COUNTRIES: CountryCohort[] = [
     city: 'Amman',
     participantsCount: 3,
     ageRequirement: '3 youth workers (18+)',
-    reimbursementLimit: '0 €',
+    reimbursementLimit: '580 EUR',
   },
 ];
 
@@ -311,18 +329,22 @@ export const AIRPORT_ROUTES: Record<'TFN' | 'TFS', AirportRoute> = {
     code: 'TFN',
     name: 'Tenerife North Airport',
     localName: 'Aeropuerto de Tenerife Norte (Ciudad de La Laguna)',
-    busLine: 'Bus 30 (TITSA Direct)',
-    busColor: 'Yellow Express Route',
-    duration: '~25-35 min',
-    frequency: 'Every 30-40 mins',
+    busLine: 'Direct Bus Line 30',
+    busColor: 'TITSA Direct Express',
+    duration: '~30 min (depending on traffic)',
+    frequency: 'Frequent daily departures',
     distanceKm: '26 km east of Puerto de la Cruz',
+    timetableUrl: MOOVIT_LINE_30_URL,
+    arrivalStop: 'La Paz (Puerto de la Cruz)',
+    arrivalStopMapsUrl: LA_PAZ_MAPS_URL,
+    paymentNote: 'Pay contactless (debit/credit card inside the bus) or in cash at the driver. Always keep your ticket/receipt.',
     summary:
-      'Closest airport to Puerto de la Cruz. Step outside the terminal to the TITSA guagua stop and take direct Line 30 straight to Puerto de la Cruz bus station.',
+      'Closest airport to Puerto de la Cruz. Take direct TITSA Bus Line 30 (~30 minutes) and get off at "La Paz" stop—just a few minutes walk from the hotel.',
     steps: [
-      'Exit arrivals at TFN and follow signs for "Guaguas / Buses" right outside Terminal ground level.',
-      'Board green TITSA Guagua Line 30 towards "Puerto de la Cruz (Estación)".',
-      'Ride ~30 minutes along the northern coastal highway (TF-5) to the final stop in Puerto de la Cruz.',
-      'From the station, take a 7-minute taxi or 20-minute uphill walk to BLUESEA Puerto Resort (C. Aceviño, 8-10).',
+      'Exit arrivals at TFN to the TITSA bus stop right outside the terminal.',
+      'Board direct Bus Line 30 heading towards Puerto de la Cruz.',
+      'Pay contactless by card inside the bus or in cash at the driver (keep any ticket/receipt).',
+      'Get off at "La Paz" station in Puerto de la Cruz—a few minutes walk to BLUESEA Puerto Resort.',
     ],
     pinXPercent: 80.5,
     pinYPercent: 12.2,
@@ -333,18 +355,22 @@ export const AIRPORT_ROUTES: Record<'TFN' | 'TFS', AirportRoute> = {
     code: 'TFS',
     name: 'Tenerife South Airport',
     localName: 'Aeropuerto de Tenerife Sur (Reina Sofía)',
-    busLine: 'Bus 343 (TITSA Direct)',
-    busColor: 'Blue Island Route',
-    duration: '~75-90 min',
-    frequency: 'Multiple daily departures (or 10/111 + 102/103 via Santa Cruz)',
+    busLine: 'Direct Bus Line 343',
+    busColor: 'TITSA Direct Island Route',
+    duration: '~90 min (depending on traffic)',
+    frequency: 'Direct daily departures (check Moovit schedule)',
     distanceKm: '90 km south of Puerto de la Cruz',
+    timetableUrl: MOOVIT_LINE_343_URL,
+    arrivalStop: 'La Paz (Puerto de la Cruz)',
+    arrivalStopMapsUrl: LA_PAZ_MAPS_URL,
+    paymentNote: 'Pay contactless (debit/credit card inside the bus) or in cash at the driver. Always keep your ticket/receipt.',
     summary:
-      'Main international arrival airport on the southern coast. Direct TITSA Guagua Line 343 connects TFS to Puerto de la Cruz without changing buses.',
+      'Main international arrival airport in the south. Take direct TITSA Bus Line 343 (~90 minutes depending on traffic) straight to "La Paz" stop in Puerto de la Cruz.',
     steps: [
-      'Exit TFS Arrivals directly onto the bus platform just outside the terminal doors.',
-      'Look for direct TITSA Guagua Line 343 heading north to "Puerto de la Cruz" (check live times in the TITSA app).',
-      'If Line 343 timing does not align, take Line 10 or 111 to Santa Cruz Interchange and transfer to Line 102 or 103 to Puerto de la Cruz.',
-      'Arrive at Puerto de la Cruz Estación de Guaguas, then take a short 7-minute taxi or walk to BLUESEA Puerto Resort.',
+      'Exit TFS Arrivals directly onto the bus platform outside the terminal doors.',
+      'Board direct Bus Line 343 heading north to Puerto de la Cruz.',
+      'Pay contactless by card inside the bus or in cash at the driver (keep any ticket/receipt).',
+      'Get off at "La Paz" station in Puerto de la Cruz—just a few minutes walk from BLUESEA Puerto Resort.',
     ],
     pinXPercent: 30.2,
     pinYPercent: 79.2,
@@ -354,10 +380,125 @@ export const AIRPORT_ROUTES: Record<'TFN' | 'TFS', AirportRoute> = {
 
 export const PUERTO_BASE_COORDS = {
   name: 'Puerto de la Cruz',
-  resort: 'BLUESEA Puerto Resort (C. Aceviño, 8-10)',
+  resort: 'BLUESEA Puerto Resort · Near "La Paz" Bus Stop',
   pinXPercent: 53.6,
   pinYPercent: 19.6,
 };
+
+export const EXPLORE_SPOTS: ExploreSpot[] = [
+  {
+    id: 'santa-cruz',
+    cityId: 'santa-cruz',
+    name: 'Santa Cruz de Tenerife',
+    cityLabel: 'Santa Cruz de Tenerife · East Coast',
+    category: 'Recommended Stay',
+    shortNote: 'Island capital & Auditorio de Tenerife',
+    description:
+      'The vibrant capital of Tenerife—lively palm boulevards, seaside architecture like the Auditorio de Tenerife, museums, and effortless island bus links.',
+    image: ASSETS.exploreSantaCruz,
+    alt: 'Sunny boulevard in Santa Cruz de Tenerife with historic clock towers, palm trees, mountains, and the white Auditorio de Tenerife',
+    pinXPercent: 86.5,
+    pinYPercent: 18.8,
+  },
+  {
+    id: 'buenavista',
+    cityId: 'buenavista',
+    name: 'Buenavista del Norte',
+    cityLabel: 'Buenavista del Norte · North-West Coast',
+    category: 'Recommended Stay',
+    shortNote: 'Volcanic cliffs & wild Atlantic nature',
+    description:
+      'A peaceful north-western corner surrounded by dramatic volcanic cliffs, lush green slopes, black-sand coves, and coastal trails toward Punta de Teno.',
+    image: ASSETS.exploreBuenavista,
+    alt: 'Dramatic black volcanic sand beach beneath lush green cliffs and Atlantic waves near Buenavista del Norte',
+    pinXPercent: 10.2,
+    pinYPercent: 31.0,
+  },
+  {
+    id: 'los-cristianos',
+    cityId: 'los-cristianos',
+    name: 'Los Cristianos',
+    cityLabel: 'Los Cristianos · South Coast',
+    category: 'Recommended Stay',
+    shortNote: 'Sandy beaches & sunny harbour',
+    description:
+      'Popular southern seaside town known for golden sandy beaches, sunny waterfront promenades, coastal cafés, and relaxed ocean views.',
+    image: ASSETS.exploreLosCristianos,
+    alt: 'Sunny southern Tenerife marina with white coastal buildings, yachts, and deep blue Atlantic water near Los Cristianos',
+    pinXPercent: 22.0,
+    pinYPercent: 82.0,
+  },
+  {
+    id: 'teide',
+    cityId: 'teide',
+    name: 'Mount Teide',
+    cityLabel: 'Teide National Park · Central Island',
+    category: 'Island Highlight',
+    shortNote: 'Volcanic peak at 3,715 m',
+    description:
+      'Spain’s highest volcanic peak rising from a dramatic UNESCO caldera—famous for golden-hour light, volcanic trails, and stargazing above the clouds.',
+    image: ASSETS.exploreTeide,
+    alt: 'Snow-dusted peak of Mount Teide glowing in warm golden-hour sunlight above Tenerife',
+    pinXPercent: 54.8,
+    pinYPercent: 31.2,
+  },
+  {
+    id: 'arco-de-tajao',
+    cityId: 'arco-de-tajao',
+    name: 'Arco de Tajao',
+    cityLabel: 'Tajao (Arico) · South-East Coast',
+    category: 'Island Highlight',
+    shortNote: 'Natural volcanic stone arch',
+    description:
+      'A striking natural volcanic rock bridge carved by wind and time amidst native Canary Islands candelabra cacti in sunny south-eastern Tenerife.',
+    image: ASSETS.exploreTajao,
+    alt: 'Hiker standing atop the natural volcanic stone arch of Arco de Tajao framed by wild cacti',
+    pinXPercent: 57.5,
+    pinYPercent: 69.5,
+  },
+  {
+    id: 'playa-jardin',
+    cityId: 'puerto-de-la-cruz',
+    name: 'Playa Jardín & Punta Brava',
+    cityLabel: 'Puerto de la Cruz · North Coast',
+    category: 'Host Town',
+    shortNote: 'Colourful coast & black sand',
+    description:
+      'Painted Canarian waterfront homes overlooking dark volcanic sand and Atlantic surf—an easy stroll from our host venue in Puerto de la Cruz.',
+    image: ASSETS.explorePlayaJardin,
+    alt: 'Colourful seaside houses overlooking a black volcanic sand beach and turquoise surf in Puerto de la Cruz',
+    pinXPercent: 53.6,
+    pinYPercent: 19.6,
+  },
+  {
+    id: 'agatha-stairs',
+    cityId: 'puerto-de-la-cruz',
+    name: 'Agatha Christie Stairs',
+    cityLabel: 'Puerto de la Cruz · Paseo de San Amaro',
+    category: 'Host Town',
+    shortNote: 'Painted literary steps',
+    description:
+      'Colourful staircase in Puerto de la Cruz inscribed with Agatha Christie’s novel titles and draped in blooming coastal bougainvillea.',
+    image: ASSETS.exploreAgathaStairs,
+    alt: 'Colourful painted steps inscribed with Agatha Christie book titles beneath flowering trees in Puerto de la Cruz',
+    pinXPercent: 53.6,
+    pinYPercent: 19.6,
+  },
+  {
+    id: 'puerto-old-town',
+    cityId: 'puerto-de-la-cruz',
+    name: 'Puerto de la Cruz Old Town',
+    cityLabel: 'Puerto de la Cruz · Historic Quarter',
+    category: 'Host Town',
+    shortNote: 'Palm-lined streets & plazas',
+    description:
+      'Vibrant ochre and cobalt facades lined with tall palms, sunlit terraces, and peaceful evening walking streets near BLUESEA Puerto Resort.',
+    image: ASSETS.explorePuertoOldTown,
+    alt: 'Row of tall palm trees beside brightly painted traditional Canarian houses in Puerto de la Cruz',
+    pinXPercent: 53.6,
+    pinYPercent: 19.6,
+  },
+];
 
 export const PACKING_ITEMS: PackingItem[] = [
   {
@@ -403,19 +544,19 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'faq-transfer',
     question: 'Is there an organized shuttle from the airport?',
     answer:
-      'No, there is no organized group shuttle. Participants travel independently using public TITSA buses (guaguas): Bus 30 from Tenerife North (TFN) or Bus 343 from Tenerife South (TFS) directly to Puerto de la Cruz. Use the interactive airport map above to locate your arrival airport.',
+      'No, there is no organized group shuttle. Take direct TITSA Bus Line 30 (~30 min) from Tenerife North (TFN) or direct Bus Line 343 (~90 min) from Tenerife South (TFS) to the "La Paz" station in Puerto de la Cruz—just a few minutes walk from the hotel. Pay contactless by card inside the bus or cash at the driver, and keep your receipt.',
   },
   {
     id: 'faq-accommodation',
     question: 'How are rooms and meals arranged at BLUESEA Puerto Resort?',
     answer:
-      'Accommodation in shared rooms and full-board meals (breakfast, lunch, dinner, plus workshop coffee breaks) are covered 100% by the Erasmus+ grant with zero participation fee. Let our coordination team know by email or phone about any dietary or accessibility requests.',
+      'Accommodation in shared rooms and full-board meals (breakfast, lunch, dinner, plus workshop coffee breaks) are covered 100% by the Erasmus+ grant during project dates (13-20 Feb 2026) with zero participation fee. Extra-day stays before or after are self-funded.',
   },
   {
     id: 'faq-reimbursement',
-    question: 'How does Erasmus+ travel reimbursement work?',
+    question: 'How does Erasmus+ travel reimbursement work & can I combine flights?',
     answer:
-      'Travel costs are reimbursed after the training course up to your sending country cap (currently listed as 0 € pending final confirmation) once you submit original invoices, e-tickets, and all outbound and return boarding passes.',
+      'Travel is reimbursed up to your country limit: 395 EUR (Poland, Romania) and 580 EUR (Georgia, Jordan, Ukraine), including local bus/train transit to your departure airport and from TFN/TFS to Tenerife. You may combine 2+ flight bookings via mainland Spain (e.g. Barcelona, Madrid, Valencia, Malaga) and use up to max. 6 extra days across Spain & Tenerife (extra-day stay expenses are self-funded). Keep all e-tickets, invoices, arrival/return boarding passes, and local transport tickets.',
   },
   {
     id: 'faq-safeguarding',

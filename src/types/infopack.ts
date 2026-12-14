@@ -56,11 +56,29 @@ export interface AirportRoute {
   duration: string;
   frequency: string;
   distanceKm: string;
+  timetableUrl: string;
+  arrivalStop: string;
+  arrivalStopMapsUrl: string;
+  paymentNote: string;
   summary: string;
   steps: string[];
   pinXPercent: number;
   pinYPercent: number;
   accentHex: string;
+}
+
+export interface ExploreSpot {
+  id: string;
+  cityId: string;
+  name: string;
+  cityLabel: string;
+  category: 'Recommended Stay' | 'Island Highlight' | 'Host Town';
+  shortNote: string;
+  description: string;
+  image: string;
+  alt: string;
+  pinXPercent: number;
+  pinYPercent: number;
 }
 
 export interface PackingItem {
