@@ -10,20 +10,67 @@ import type {
   VenuePhoto,
 } from '../types/infopack';
 
+const BASE = import.meta.env.BASE_URL;
+
 export const ASSETS = {
-  heroCover: '/assets/aistudio/hero_cover_cropped.png',
-  projectLogo: '/assets/aistudio/project_logo_trimmed.png',
-  erasmusLogo: '/assets/aistudio/erasmus_logo_trimmed.png',
-  aboutVillage: '/assets/aistudio/about_village_cropped.png',
-  outcomesValley: '/assets/aistudio/Tropical_Mountain_Valley_at_Sunset_0df9d154.png',
-  tenerifeMap: '/assets/aistudio/tenerife_map_cutout.png',
-  culturalNight: '/assets/aistudio/5260228666153708037_287b2f50.jpg',
-  venuePool: '/assets/aistudio/930681041_371863e4.jpg',
-  venueEntrance: '/assets/aistudio/848947473_5af1c659.jpg',
-  venueRoom: '/assets/aistudio/930681048_79fb0fe0.jpg',
-  venueDining: '/assets/aistudio/930681097_be97a2c7.jpg',
-  venueWorkshop: '/assets/aistudio/848947488_d231b2c7.jpg',
+  heroCover: `${BASE}assets/aistudio/hero_cover_cropped.png`,
+  projectLogo: `${BASE}assets/aistudio/project_logo_trimmed.png`,
+  erasmusLogo: `${BASE}assets/aistudio/erasmus_logo_trimmed.png`,
+  aboutVillage: `${BASE}assets/aistudio/about_village_cropped.png`,
+  outcomesValley: `${BASE}assets/aistudio/Tropical_Mountain_Valley_at_Sunset_0df9d154.png`,
+  tenerifeMap: `${BASE}assets/aistudio/tenerife_map_cutout.png`,
+  culturalNight: `${BASE}assets/aistudio/5260228666153708037_287b2f50.jpg`,
+  venuePool: `${BASE}assets/aistudio/930681041_371863e4.jpg`,
+  venueEntrance: `${BASE}assets/aistudio/848947473_5af1c659.jpg`,
+  venueRoom: `${BASE}assets/aistudio/930681048_79fb0fe0.jpg`,
+  venueDining: `${BASE}assets/aistudio/930681097_be97a2c7.jpg`,
+  venueWorkshop: `${BASE}assets/aistudio/848947488_d231b2c7.jpg`,
+  stickerEs: `${BASE}assets/aistudio/sticker_es.png`,
+  stickerRo: `${BASE}assets/aistudio/sticker_ro.png`,
+  stickerUa: `${BASE}assets/aistudio/sticker_ua.png`,
+  stickerGe: `${BASE}assets/aistudio/sticker_ge.png`,
+  stickerPl: `${BASE}assets/aistudio/sticker_pl.png`,
+  stickerJo: `${BASE}assets/aistudio/sticker_jo.png`,
 } as const;
+
+export const SOUVENIR_EXAMPLES = [
+  {
+    code: 'ES',
+    country: 'Spain',
+    label: 'Fan, Figurine & Keychain',
+    image: ASSETS.stickerEs,
+  },
+  {
+    code: 'RO',
+    country: 'Romania',
+    label: 'Folk Craft & Ceramics',
+    image: ASSETS.stickerRo,
+  },
+  {
+    code: 'UA',
+    country: 'Ukraine',
+    label: 'Pysanka, Lavender & Charm',
+    image: ASSETS.stickerUa,
+  },
+  {
+    code: 'GE',
+    country: 'Georgia',
+    label: 'Clay Craft & Postcard',
+    image: ASSETS.stickerGe,
+  },
+  {
+    code: 'PL',
+    country: 'Poland',
+    label: 'Painted Mug & Wood Craft',
+    image: ASSETS.stickerPl,
+  },
+  {
+    code: 'JO',
+    country: 'Jordan',
+    label: 'Lantern, Camel & Keychain',
+    image: ASSETS.stickerJo,
+  },
+] as const;
 
 export const BLUESEA_MAPS_URL =
   'https://www.google.com/maps/place/BLUESEA+Puerto+Resort/@28.4152175,-16.537223,17z/data=!3m1!5s0xc6a7ff56ec48a75:0xccbe8808b34cadcd!4m9!3m8!1s0xc6a7ff5569c7025:0x7fc32d4da3f584a1!5m2!4m1!1i2!8m2!3d28.4152175!4d-16.5346481!16s%2Fg%2F1vnnknn3?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D';
