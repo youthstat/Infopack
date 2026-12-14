@@ -1,0 +1,97 @@
+import { ArrowDown } from 'lucide-react';
+import { motion } from 'motion/react';
+import { ASSETS } from '../../data/infopackData';
+
+export function HeroSection() {
+  const scrollTo = (sectionId: string) => {
+    const el = document.getElementById(sectionId);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  return (
+    <header id="top" className="bg-dark-surface text-dark-on-surface pb-8">
+      <div className="max-w-6xl mx-auto px-6 pt-8 pb-4 flex flex-col gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div>
+            <p className="font-label text-xs font-medium text-ochre tracking-widest uppercase mb-1">
+              Stress Management for Youth Workers · Tenerife · 13-20 Feb 2026
+            </p>
+            <h1 className="font-display font-extrabold text-dark-on-surface hero-kinetic-title uppercase">
+              <span className="block whitespace-nowrap">
+                <span className="kinetic-word">Empower</span>{' '}
+                <span className="kinetic-word text-terracotta">&amp;</span>
+              </span>
+              <span className="block kinetic-word">Recharge</span>
+            </h1>
+          </div>
+          <p className="font-body text-[15px] leading-relaxed text-dark-on-surface-variant max-w-md md:text-right">
+            From burnout to balance: pause, breathe, and keep showing up without burning out.
+          </p>
+        </div>
+
+        {/* Sculpted Poster Photo Frame matching 1440x600 (12:5) aspect ratio */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, ease: 'easeOut' }}
+          className="relative rounded-2xl overflow-hidden bg-dark-surface-container border border-dark-outline-variant/60 aspect-[12/5] min-h-[260px]"
+        >
+          <img
+            src={ASSETS.heroCover}
+            alt="Aerial view of Tenerife volcanic black-sand coastline and Atlantic surf"
+            referrerPolicy="no-referrer"
+            className="w-full h-full object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-dark-surface/85 via-dark-surface/20 to-transparent pointer-events-none" />
+
+          <div className="absolute bottom-5 left-6 right-6 flex flex-wrap items-center justify-between gap-4">
+            <button
+              type="button"
+              onClick={() => scrollTo('why')}
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-light-secondary px-6 py-3.5 text-white font-label text-sm font-semibold transition-transform duration-200 hover:scale-[1.03] hover:bg-terracotta cursor-pointer whitespace-nowrap"
+            >
+              <span>Read the Infopack</span>
+              <ArrowDown className="h-4 w-4" aria-hidden="true" />
+            </button>
+
+            <div className="flex items-center gap-5">
+              <span className="font-label text-xs tracking-wider text-dark-on-surface uppercase">
+                ERASMUS+ KA153-YOU
+              </span>
+              <span className="font-label text-xs font-semibold tracking-wider text-ochre uppercase">
+                18 YOUTH WORKERS
+              </span>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Interactive Bottom Poster Micro-Strip */}
+        <div className="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-dark-outline-variant text-dark-on-surface-variant">
+          <button
+            type="button"
+            onClick={() => scrollTo('venue')}
+            className="font-label text-xs tracking-wider uppercase hover:text-ochre transition-colors cursor-pointer"
+          >
+            PUERTO DE LA CRUZ, TENERIFE
+          </button>
+          <button
+            type="button"
+            onClick={() => scrollTo('why')}
+            className="font-label text-xs tracking-wider uppercase hover:text-ochre transition-colors cursor-pointer"
+          >
+            6 ACTIVITY DAYS + 2 TRAVEL DAYS
+          </button>
+          <button
+            type="button"
+            onClick={() => scrollTo('good-to-know')}
+            className="font-label text-xs tracking-wider uppercase hover:text-ochre transition-colors cursor-pointer"
+          >
+            13 / 02 / 2026 - 20 / 02 / 2026
+          </button>
+        </div>
+      </div>
+    </header>
+  );
+}

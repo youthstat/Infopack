@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --color-terracotta: #C8553D;
+  --color-ochre: #E8B84B;
+  --color-deep-teal: #1E3F35;
+  --color-ocean-blue: #2B5B4E;
+  --color-obsidian: #111312;
+  --color-eu-blue: #003399;
+  --color-eu-gold: #FFCC00;
+
+  --color-light-primary: #1E3F35;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #2B5B4E;
+  --color-light-on-primary-container: #D4EDE4;
+  --color-light-secondary: #A33D27;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #F59A84;
+  --color-light-on-secondary-container: #6E2111;
+  --color-light-tertiary: #436339;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-surface: #F5F1E8;
+  --color-light-surface-dim: #E4DFD3;
+  --color-light-surface-bright: #FCFBF7;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #ECE6DA;
+  --color-light-surface-container: #E2DBCC;
+  --color-light-surface-container-high: #D8D0BE;
+  --color-light-on-surface: #111312;
+  --color-light-on-surface-variant: #3D4440;
+  --color-light-outline: #6B736E;
+  --color-light-outline-variant: #C9C2B2;
+
+  --color-dark-primary: #9FD2BE;
+  --color-dark-on-primary: #0E2921;
+  --color-dark-secondary: #FFB4A2;
+  --color-dark-surface: #111312;
+  --color-dark-surface-container-lowest: #080A09;
+  --color-dark-surface-container-low: #171B19;
+  --color-dark-surface-container: #1F2421;
+  --color-dark-surface-container-high: #292F2C;
+  --color-dark-on-surface: #F5F1E8;
+  --color-dark-on-surface-variant: #C3C9C5;
+  --color-dark-outline-variant: #3D4440;
+
+  --font-display: "Syne", sans-serif;
+  --font-headline: "Syne", sans-serif;
+  --font-poster: "Anton", "Syne", sans-serif;
+  --font-title: "Montserrat", sans-serif;
+  --font-body: "Montserrat", sans-serif;
+  --font-label: "Montserrat", sans-serif;
+  --font-mono: "Space Mono", monospace;
+}
+
+@layer utilities {
+  .hero-kinetic-title {
+    font-size: clamp(2.15rem, 6.2vw, 5.25rem);
+    line-height: 0.94;
+    letter-spacing: -0.03em;
+  }
+
+  .poster-section-title {
+    font-family: "Anton", "Syne", sans-serif;
+    font-size: clamp(2.6rem, 5vw, 4.75rem);
+    line-height: 0.92;
+    letter-spacing: 0.01em;
+  }
+
+  .kinetic-word {
+    display: inline-block;
+    transition: transform 240ms cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  .kinetic-word:hover {
+    transform: translateY(-2px) scale(1.02);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kinetic-word {
+    transition: none !important;
+    transform: none !important;
+  }
+}
