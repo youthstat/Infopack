@@ -412,8 +412,8 @@ export function TravelMapSection() {
             </span>
           </div>
 
-          <div className="grid grid-cols-3 divide-x divide-dark-outline-variant border-y border-dark-outline-variant">
-            <article className="py-4 pr-4 flex flex-col gap-2">
+          <div className="grid grid-cols-[minmax(0,0.92fr)_minmax(0,1.16fr)_minmax(0,0.92fr)] divide-x divide-dark-outline-variant border-y border-dark-outline-variant">
+            <article className="py-4 pr-3 md:pr-4 flex flex-col gap-2 min-w-0">
               <div className="flex items-baseline justify-between gap-2 border-b border-dark-outline-variant/60 pb-2">
                 <span className="font-display text-2xl font-extrabold leading-none text-ochre">
                   01
@@ -434,7 +434,7 @@ export function TravelMapSection() {
               </p>
             </article>
 
-            <article className="py-4 px-4 flex flex-col gap-2">
+            <article className="py-4 px-3.5 md:px-5 flex flex-col gap-2 min-w-0">
               <div className="flex items-baseline justify-between gap-2 border-b border-dark-outline-variant/60 pb-2">
                 <span className="font-display text-2xl font-extrabold leading-none text-ochre">
                   02
@@ -457,7 +457,7 @@ export function TravelMapSection() {
               </p>
             </article>
 
-            <article className="py-4 pl-4 flex flex-col gap-2">
+            <article className="py-4 pl-3 md:pl-4 flex flex-col gap-2 min-w-0">
               <div className="flex items-baseline justify-between gap-2 border-b border-dark-outline-variant/60 pb-2">
                 <span className="font-display text-2xl font-extrabold leading-none text-terracotta">
                   03
