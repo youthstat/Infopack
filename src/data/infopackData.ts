@@ -575,15 +575,8 @@ export const FAQ_ITEMS: FaqItem[] = [
 
 export const TEAM_CONTACTS: TeamContact[] = [
   {
-    name: 'Adrian Cocardan',
-    email: 'meisxmaster@yahoo.com',
-    phone: '+40748213791',
-    accentTone: 'primary',
-  },
-  {
     name: 'Andrian Posteuca',
-    email: 'Andrian.posteuca@gmail.com',
-    phone: '+31627521569',
-    accentTone: 'tertiary',
+    email: 'avivacan.es@gmail.com',
+    accentTone: 'primary',
   },
 ];

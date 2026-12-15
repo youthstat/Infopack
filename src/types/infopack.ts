@@ -104,6 +104,6 @@ export interface CulturalPhoto {
 export interface TeamContact {
   name: string;
   email: string;
-  phone: string;
+  phone?: string;
   accentTone: 'primary' | 'tertiary';
 }

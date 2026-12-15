@@ -31,7 +31,7 @@ export function ContactSection() {
                 <span className="text-light-secondary">BEFORE YOU FLY?</span>
               </h2>
               <p className="font-body text-[0.8125rem] leading-snug text-light-on-surface-variant mt-1.5">
-                Reach out to our coordination team anytime via email or phone.
+                Reach out to our coordination team anytime via email.
               </p>
             </div>
 
@@ -58,13 +58,15 @@ export function ContactSection() {
                       <Mail className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                       <span>{contact.email}</span>
                     </a>
-                    <a
-                      href={`tel:${contact.phone}`}
-                      className="inline-flex items-center gap-1.5 font-mono text-xs text-light-on-surface hover:text-light-primary hover:underline self-start"
-                    >
-                      <Phone className="h-3.5 w-3.5 shrink-0 text-light-on-surface-variant" aria-hidden="true" />
-                      <span>{contact.phone}</span>
-                    </a>
+                    {contact.phone && (
+                      <a
+                        href={`tel:${contact.phone}`}
+                        className="inline-flex items-center gap-1.5 font-mono text-xs text-light-on-surface hover:text-light-primary hover:underline self-start"
+                      >
+                        <Phone className="h-3.5 w-3.5 shrink-0 text-light-on-surface-variant" aria-hidden="true" />
+                        <span>{contact.phone}</span>
+                      </a>
+                    )}
                   </div>
                 ))}
               </div>
