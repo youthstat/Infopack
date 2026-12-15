@@ -39,7 +39,7 @@ export function Footer() {
 
         <div className="border-t border-dark-outline-variant/25 pt-3 flex flex-col items-start gap-1 text-left">
           <p className="font-body text-[0.6875rem] font-semibold tracking-wide text-dark-on-surface/28">
-            &copy; 2027 Diana Demianets · All Rights Reserved
+            &copy; 2026 Diana Demianets · All Rights Reserved
           </p>
           <p className="font-body text-[0.625rem] leading-relaxed text-dark-on-surface/20 w-full">
             All text, visual layout, design, code, and custom graphics on this website are the
