@@ -13,8 +13,8 @@ export function ScheduleSection() {
         </div>
 
         {/* Heading + Editorial Schedule Release Note */}
-        <div className="grid grid-cols-12 gap-6 items-end">
-          <div className="col-span-5">
+        <div className="flex items-end gap-6 md:grid md:grid-cols-12 md:gap-4">
+          <div className="shrink-0 md:col-span-4">
             <h2 className="poster-section-title text-light-on-surface uppercase leading-none md:whitespace-nowrap">
               WEEK
               <br className="md:hidden" />{' '}
@@ -22,11 +22,13 @@ export function ScheduleSection() {
             </h2>
           </div>
 
-          <div className="col-span-7">
+          <div className="flex-1 min-w-0 md:col-span-8 md:-ml-2">
             <p className="font-body text-[0.9375rem] leading-snug text-light-on-surface-variant text-pretty">
-              The full schedule will be published two weeks before the project. Expect a mix of
-              experiential workshops, reflection circles, outdoor recovery moments, and co-creation
-              sprints.
+              The full schedule will be published two weeks before the project. Expect experiential
+              workshops, reflection circles, outdoor recovery moments, and co-creation sprints, with{' '}
+              <strong className="font-semibold text-light-on-surface">19 Feb 2027 set as a free day</strong>.
+              Please note that organized excursions are not part of the schedule, so we encourage
+              planning ahead or adding extra days for sightseeing.
             </p>
           </div>
         </div>
@@ -50,11 +52,12 @@ export function ScheduleSection() {
               ACTIVITY DAYS · 14-19 FEB 2027
             </span>
             <h3 className="font-title text-sm md:text-base font-bold text-light-on-surface leading-tight">
-              Core Labs
+              Core Labs &amp; Free Day
             </h3>
             <p className="font-body text-[0.75rem] md:text-[0.8125rem] leading-snug text-light-on-surface-variant">
-              Six activity days of experiential workshops, reflection circles, outdoor recovery
-              moments, and co-creation sprints.
+              Workshops, reflection circles &amp; co-creation sprints on 14–18 Feb, plus a{' '}
+              <strong className="font-semibold text-light-on-surface">free day on 19 Feb</strong>{' '}
+              for self-organized sightseeing.
             </p>
           </article>
 

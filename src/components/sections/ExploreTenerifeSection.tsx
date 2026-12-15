@@ -91,7 +91,7 @@ export function ExploreTenerifeSection() {
             EXTRA DAYS &nbsp;|&nbsp; EXPLORE TENERIFE
           </span>
           <span className="font-label text-[0.6875rem] tracking-widest uppercase text-light-secondary font-semibold whitespace-nowrap">
-            2–3 EXTRA DAYS ON THE ISLAND &nbsp;|&nbsp; SELF-FUNDED
+            19 FEB FREE DAY · 2–3 EXTRA DAYS &nbsp;|&nbsp; SELF-FUNDED
           </span>
         </div>
 
@@ -106,9 +106,9 @@ export function ExploreTenerifeSection() {
           </div>
           <div className="col-span-7">
             <p className="font-body text-[0.875rem] leading-snug text-light-on-surface-variant text-pretty">
-              Spend <strong>2–3 extra days</strong> before or after the training course to explore
-              Tenerife. Select any spot below or click a city pin on the island map to see where it
-              is located—including recommended stay towns{' '}
+              <strong>19 Feb 2027 is reserved as a free day</strong>. As the project schedule does not
+              include organized excursions or group tours, we warmly recommend arriving or departing
+              with <strong>2–3 extra days</strong> to enjoy sightseeing around Tenerife, including{' '}
               <strong>Buenavista del Norte</strong>, <strong>Los Cristianos</strong>, and{' '}
               <strong>Santa Cruz de Tenerife</strong>.
             </p>

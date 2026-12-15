@@ -340,12 +340,12 @@ export const AIRPORT_ROUTES: Record<'TFN' | 'TFS', AirportRoute> = {
     arrivalStopMapsUrl: LA_PAZ_MAPS_URL,
     paymentNote: 'Pay contactless (debit/credit card inside the bus) or in cash at the driver. Always keep your ticket/receipt.',
     summary:
-      'Closest airport to Puerto de la Cruz. Take direct TITSA Bus Line 30 (~30 minutes) and get off at "La Paz" stop—just a few minutes walk from the hotel.',
+      'Closest airport to Puerto de la Cruz. Take direct TITSA Bus Line 30 (~30 minutes) and get off at "La Paz" stop, just a few minutes walk from the hotel.',
     steps: [
       'Exit arrivals at TFN to the TITSA bus stop right outside the terminal.',
       'Board direct Bus Line 30 heading towards Puerto de la Cruz.',
       'Pay contactless by card inside the bus or in cash at the driver (keep any ticket/receipt).',
-      'Get off at "La Paz" station in Puerto de la Cruz—a few minutes walk to BLUESEA Puerto Resort.',
+      'Get off at "La Paz" station in Puerto de la Cruz, a few minutes walk to BLUESEA Puerto Resort.',
     ],
     pinXPercent: 80.5,
     pinYPercent: 12.2,
@@ -371,7 +371,7 @@ export const AIRPORT_ROUTES: Record<'TFN' | 'TFS', AirportRoute> = {
       'Exit TFS Arrivals directly onto the bus platform outside the terminal doors.',
       'Board direct Bus Line 343 heading north to Puerto de la Cruz.',
       'Pay contactless by card inside the bus or in cash at the driver (keep any ticket/receipt).',
-      'Get off at "La Paz" station in Puerto de la Cruz—just a few minutes walk from BLUESEA Puerto Resort.',
+      'Get off at "La Paz" station in Puerto de la Cruz, just a few minutes walk from BLUESEA Puerto Resort.',
     ],
     pinXPercent: 30.2,
     pinYPercent: 79.2,
@@ -395,7 +395,7 @@ export const EXPLORE_SPOTS: ExploreSpot[] = [
     category: 'Recommended Stay',
     shortNote: 'Island capital & Auditorio de Tenerife',
     description:
-      'The vibrant capital of Tenerife—lively palm boulevards, seaside architecture like the Auditorio de Tenerife, museums, and effortless island bus links.',
+      'The vibrant capital of Tenerife, offering lively palm boulevards, seaside architecture like the Auditorio de Tenerife, museums, and effortless island bus links.',
     image: ASSETS.exploreSantaCruz,
     alt: 'Sunny boulevard in Santa Cruz de Tenerife with historic clock towers, palm trees, mountains, and the white Auditorio de Tenerife',
     pinXPercent: 86.5,
@@ -437,7 +437,7 @@ export const EXPLORE_SPOTS: ExploreSpot[] = [
     category: 'Island Highlight',
     shortNote: 'Volcanic peak at 3,715 m',
     description:
-      'Spain’s highest volcanic peak rising from a dramatic UNESCO caldera—famous for golden-hour light, volcanic trails, and stargazing above the clouds.',
+      'Spain’s highest volcanic peak rising from a dramatic UNESCO caldera, famous for golden-hour light, volcanic trails, and stargazing above the clouds.',
     image: ASSETS.exploreTeide,
     alt: 'Snow-dusted peak of Mount Teide glowing in warm golden-hour sunlight above Tenerife',
     pinXPercent: 54.8,
@@ -465,7 +465,7 @@ export const EXPLORE_SPOTS: ExploreSpot[] = [
     category: 'Host Town',
     shortNote: 'Colourful coast & black sand',
     description:
-      'Painted Canarian waterfront homes overlooking dark volcanic sand and Atlantic surf—an easy stroll from our host venue in Puerto de la Cruz.',
+      'Painted Canarian waterfront homes overlooking dark volcanic sand and Atlantic surf, an easy stroll from our host venue in Puerto de la Cruz.',
     image: ASSETS.explorePlayaJardin,
     alt: 'Colourful seaside houses overlooking a black volcanic sand beach and turquoise surf in Puerto de la Cruz',
     pinXPercent: 53.6,
@@ -545,7 +545,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'faq-transfer',
     question: 'Is there an organized shuttle from the airport?',
     answer:
-      'No, there is no organized group shuttle. Take direct TITSA Bus Line 30 (~30 min) from Tenerife North (TFN) or direct Bus Line 343 (~90 min) from Tenerife South (TFS) to the "La Paz" station in Puerto de la Cruz—just a few minutes walk from the hotel. Pay contactless by card inside the bus or cash at the driver, and keep your receipt.',
+      'No, there is no organized group shuttle. Take direct TITSA Bus Line 30 (~30 min) from Tenerife North (TFN) or direct Bus Line 343 (~90 min) from Tenerife South (TFS) to the "La Paz" station in Puerto de la Cruz, just a few minutes walk from the hotel. Pay contactless by card inside the bus or cash at the driver, and keep your receipt.',
   },
   {
     id: 'faq-accommodation',
@@ -558,6 +558,12 @@ export const FAQ_ITEMS: FaqItem[] = [
     question: 'How does Erasmus+ travel reimbursement work & can I combine flights?',
     answer:
       'Travel is reimbursed up to your country limit: 395 EUR (Poland, Romania) and 580 EUR (Georgia, Jordan, Ukraine), including local bus/train transit to your departure airport and from TFN/TFS to Tenerife. You may combine 2+ flight bookings via mainland Spain (e.g. Barcelona, Madrid, Valencia, Malaga) and use up to max. 6 extra days across Spain & Tenerife (extra-day stay expenses are self-funded). Keep all e-tickets, invoices, arrival/return boarding passes, and local transport tickets.',
+  },
+  {
+    id: 'faq-free-day',
+    question: 'Are organized tours included, or is there a free day?',
+    answer:
+      'The programme does not include organized group tours or excursions. However, 19 Feb 2027 is set aside as a free day, and we recommend arriving or departing with 2–3 extra days (self-funded) so you can enjoy sightseeing around Tenerife at your own pace.',
   },
   {
     id: 'faq-safeguarding',

@@ -50,7 +50,7 @@ export function TravelMapSection() {
               <p className="font-body text-[0.8125rem] text-dark-on-surface/90 mt-0.5 leading-snug">
                 Participants travel independently by public TITSA bus directly to{' '}
                 <strong className="text-white">&quot;La Paz&quot;</strong> stop in Puerto de la
-                Cruz—just a few minutes walk from the hotel.
+                Cruz, just a few minutes walk from the hotel.
               </p>
             </div>
 
@@ -447,8 +447,10 @@ export function TravelMapSection() {
                 2–3 Extra Days on Tenerife
               </h4>
               <p className="font-body text-[0.8125rem] leading-snug text-dark-on-surface-variant">
-                You may also spend <strong className="text-ochre">2–3 extra days</strong> on
-                Tenerife before or after the training course. We encourage exploring and staying in{' '}
+                Because the programme does not include organized excursions or group tours, we
+                recommend arriving or departing with{' '}
+                <strong className="text-ochre">2–3 extra days</strong> alongside the{' '}
+                <strong className="text-white">19 Feb free day</strong> to enjoy sightseeing in{' '}
                 <strong className="text-white">Buenavista del Norte</strong> (volcanic cliffs &amp;
                 nature), <strong className="text-white">Los Cristianos</strong> (sandy beaches), or{' '}
                 <strong className="text-white">Santa Cruz de Tenerife</strong> (the capital).

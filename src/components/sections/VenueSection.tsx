@@ -178,9 +178,18 @@ export function VenueSection() {
         </div>
 
         <p className="w-full border-t border-light-outline-variant pt-2.5 font-body text-[0.75rem] md:text-[0.6875rem] leading-snug text-light-on-surface-variant md:whitespace-nowrap">
-          <strong className="font-semibold text-light-on-surface">Guest Note:</strong>{' '}
-          Promotional photos highlight the resort at its best; we recommend checking recent
-          independent guest reviews in advance for a realistic perspective.
+          <strong className="font-semibold text-light-on-surface">Recommendation:</strong>{' '}
+          Don&apos;t forget to read guest reviews and comments about the hotel in advance. You can
+          find more detailed information{' '}
+          <a
+            href={BLUESEA_MAPS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-light-primary underline underline-offset-2 hover:text-light-secondary transition-colors"
+          >
+            here
+          </a>
+          .
         </p>
       </div>
 
